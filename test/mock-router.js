@@ -68,6 +68,8 @@ class MockRouter {
     this.state = fixture();
     this.calls = [];
     this.rebooted = 0;
+    this.speed = [];
+    this.speedRunning = null;
     this.server = http.createServer((req, res) => this.handle(req, res));
   }
 
@@ -132,6 +134,26 @@ class MockRouter {
       }
       case 'router/GetWANStatus3':
         return { result: 'OK', output: { wanStatus: this.state.wanStatus || 'Connected', wanConnection: { ipAddress: '192.0.2.10' } } };
+      case 'healthcheck/RunHealthCheck': {
+        if (this.noSpeedTest) return { result: '_ErrorUnknownAction' };
+        const id = (this.speed.length ? this.speed[this.speed.length - 1].speedTestResult.resultID : 100) + 1;
+        this.speedRunning = { id, polls: 2 };
+        return { result: 'OK', output: { resultID: id } };
+      }
+      case 'healthcheck/GetHealthCheckStatus': {
+        const r = this.speedRunning;
+        if (r && --r.polls > 0) return { result: 'OK', output: { healthCheckModuleCurrentlyRunning: 'SpeedTest', speedTestResult: { resultID: r.id, exitCode: 'Unavailable' } } };
+        if (r) {
+          this.speed.push({ resultID: r.id, timestamp: new Date().toISOString(), healthCheckModulesRequested: ['SpeedTest'],
+            speedTestResult: { resultID: r.id, exitCode: 'Success', serverID: '1', latency: 9, downloadBandwidth: 812300, uploadBandwidth: 95400 } });
+          this.speedRunning = null;
+        }
+        const last = this.speed[this.speed.length - 1];
+        return { result: 'OK', output: { speedTestResult: last ? last.speedTestResult : { exitCode: 'Unavailable' } } };
+      }
+      case 'healthcheck/GetHealthCheckResults':
+        if (this.noSpeedTest) return { result: '_ErrorUnknownAction' };
+        return { result: 'OK', output: { healthCheckResults: this.speed.slice(-(request.lastNumberOfResults || 1)) } };
       case 'core/Reboot':
         this.rebooted++;
         return { result: 'OK', output: {} };

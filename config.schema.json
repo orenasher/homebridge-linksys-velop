@@ -98,6 +98,17 @@
         "default": false,
         "description": "Restarting the main node takes the whole network down for a few minutes."
       },
+      "speedTest": {
+        "title": "Add a speed test (a switch that runs it, Download and Upload sensors in Mbps)",
+        "type": "boolean",
+        "default": false
+      },
+      "speedTestHours": {
+        "title": "Run the speed test every this many hours (0 = only when asked)",
+        "type": "integer",
+        "default": 12,
+        "minimum": 0
+      },
       "internetSensor": {
         "title": "Add an Internet sensor (closed = the internet works, open = it is down)",
         "type": "boolean",
@@ -310,6 +321,21 @@
             "title": "Restart switch",
             "type": "string",
             "placeholder": "Restart Router"
+          },
+          "speedtest": {
+            "title": "Speed test switch",
+            "type": "string",
+            "placeholder": "Speed Test"
+          },
+          "download": {
+            "title": "Download sensor",
+            "type": "string",
+            "placeholder": "Download"
+          },
+          "upload": {
+            "title": "Upload sensor",
+            "type": "string",
+            "placeholder": "Upload"
           },
           "internet": {
             "title": "Internet sensor",

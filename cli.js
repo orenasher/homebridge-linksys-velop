@@ -6,6 +6,7 @@
 //   node cli.js <router-ip> pause  <MAC>
 //   node cli.js <router-ip> resume <MAC> [22:00 06:00]
 //   node cli.js <router-ip> device <MAC, IP or part of a name> ...   (everything the router knows about a device)
+//   node cli.js <router-ip> speedtest   (run the router's speed test)
 // The admin password is asked for (or taken from LINKSYS_PASSWORD) and never printed.
 
 const readline = require('readline');
@@ -23,12 +24,21 @@ function askHidden(question) {
 
 async function main() {
   const [host, command = 'status', macArg, start, end] = process.argv.slice(2);
-  if (!host || !['status', 'pause', 'resume', 'device'].includes(command)) {
-    console.log('Usage:\n  node cli.js <router-ip> status\n  node cli.js <router-ip> pause <MAC>\n  node cli.js <router-ip> resume <MAC> [22:00 06:00]\n  node cli.js <router-ip> device <MAC, IP or name> ...');
+  if (!host || !['status', 'pause', 'resume', 'device', 'speedtest'].includes(command)) {
+    console.log('Usage:\n  node cli.js <router-ip> status\n  node cli.js <router-ip> pause <MAC>\n  node cli.js <router-ip> resume <MAC> [22:00 06:00]\n  node cli.js <router-ip> device <MAC, IP or name> ...\n  node cli.js <router-ip> speedtest');
     process.exit(1);
   }
   const password = process.env.LINKSYS_PASSWORD || await askHidden('Router admin password: ');
   const client = new JnapClient({ host, password });
+
+  if (command === 'speedtest') {
+    const { runSpeedTest } = require('./lib/speedtest');
+    console.log('Running the router speed test (about a minute)...');
+    const { result } = await runSpeedTest(client);
+    if (!result.ok) throw new Error(`The speed test did not finish (${result.exitCode})`);
+    console.log(`Download ${result.down} Mbps, upload ${result.up} Mbps${result.latency != null ? `, latency ${result.latency} ms` : ''}.`);
+    return;
+  }
 
   const [settings, list] = await client.transaction([{ action: ACTIONS.GET_PARENTAL }, { action: ACTIONS.GET_DEVICES }]);
   const info = new Map();

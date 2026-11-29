@@ -30,7 +30,7 @@ For every device you choose:
 | **Schedule** switch | On = the device follows its pause schedule, for example "pauses at 22:00". Off = no schedule. A device can have several schedules, each with its own switch. |
 | **Connected** sensor | Shows whether the device is connected to the network right now. |
 
-Optionally, a **Restart Router** switch and an **Internet** sensor.
+Optionally, a **Restart Router** switch, an **Internet** sensor and a **Speed Test**.
 
 ## Internet sensor
 
@@ -52,6 +52,20 @@ when it comes back.
 
 To turn it on: open the plugin settings, open **Internet**, turn on **Internet sensor
 in Apple Home**, tap Save and restart Homebridge.
+
+## Speed test
+
+The router can test the speed of the internet connection itself, the same test as in
+the Linksys app.
+
+- In the settings screen, open **Internet speed** to see the last result (download,
+  upload, latency), earlier tests, and a **Run a speed test** button.
+- Turn on **Speed test in Apple Home** to get a **Speed Test** switch that runs a test,
+  and **Download** and **Upload** sensors with the speed in Mbps. Apple Home has no
+  speed sensor, so they are light sensors: the number shown as lux is the speed in Mbps.
+- The test runs every 12 hours by default. It can run every 3, 6 or 24 hours, or only
+  when asked.
+- From the command line: `node cli.js <router-ip> speedtest`.
 
 ## Choosing devices
 
@@ -235,6 +249,8 @@ Everything else is optional:
 | `pollInterval` | `15` | Seconds between refreshes. |
 | `offlineDelay` | `0` | Seconds a device must be gone before it shows as not connected. |
 | `syncAppFlags` | `true` | Keep the "Paused" label in the Linksys app in step. |
+| `speedTest` | `false` | Add the Speed Test switch and the Download and Upload sensors. |
+| `speedTestHours` | `12` | Run the speed test every this many hours. `0` = only when asked. |
 | `internetSensor` | `false` | Add the Internet sensor. |
 | `internetInterval` | `30` | Seconds between internet checks. |
 | `internetRestartMinutes` | `0` | Restart the router when the internet has been down this many minutes. `0` = never. |
@@ -377,6 +393,17 @@ The tests run the plugin against a mock router and need nothing but Node.js.
 - כל 30 שניות הפלאגין בודק שכמה שרתים ציבוריים מוכרים עונים. בדיקה שנכשלה נבדקת שוב פעמיים לפני שהיא נחשבת, כדי שלא תהיה התראת שווא.
 - כשהאינטרנט נופל, הפלאגין שואל את הראוטר למה: החיבור לספק נפל, מחובר לספק אבל אין אינטרנט, או שהראוטר עצמו לא עונה.
 - כל נפילה נרשמת עם שעת התחלה, שעת סיום, משך וסיבה. היומן מופיע בתיבה **אינטרנט** במסך ההגדרות, עם סיכום של 7 הימים האחרונים.
+
+### בדיקת מהירות
+
+הראוטר יכול לבדוק בעצמו את מהירות האינטרנט, אותה בדיקה כמו באפליקציית Linksys.
+
+1. פותחים את הגדרות הפלאגין, ואת התיבה **מהירות אינטרנט**.
+2. רואים את התוצאה האחרונה (הורדה, העלאה, השהיה) ובדיקות קודמות. **בדוק מהירות עכשיו** מריץ בדיקה (בערך דקה).
+3. כדי לקבל את זה ב-Apple Home, מפעילים **בדיקת מהירות ב-Apple Home** ובוחרים כל כמה זמן לבדוק (ברירת מחדל: כל 12 שעות).
+4. לוחצים **שמור** ומפעילים מחדש את Homebridge.
+
+ב-Apple Home יופיעו מתג **Speed Test** שמריץ בדיקה, וחיישנים **Download** ו-**Upload**. ל-Apple Home אין חיישן מהירות, לכן אלה חיישני אור: המספר שמופיע כ-lux הוא המהירות ב-Mbps.
 
 ### ניקוי
 

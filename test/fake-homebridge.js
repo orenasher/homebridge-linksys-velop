@@ -20,7 +20,7 @@ function makeCharacteristic(name) {
 
 const Characteristic = {};
 for (const n of ['On', 'Name', 'ConfiguredName', 'Manufacturer', 'Model', 'SerialNumber',
-  'OccupancyDetected', 'MotionDetected', 'ContactSensorState']) Characteristic[n] = makeCharacteristic(n);
+  'OccupancyDetected', 'MotionDetected', 'ContactSensorState', 'CurrentAmbientLightLevel']) Characteristic[n] = makeCharacteristic(n);
 
 function makeService(name) {
   return class Service {
@@ -40,7 +40,7 @@ function makeService(name) {
 }
 
 const Service = {};
-for (const n of ['AccessoryInformation', 'Switch', 'OccupancySensor', 'MotionSensor', 'ContactSensor']) Service[n] = makeService(n);
+for (const n of ['AccessoryInformation', 'Switch', 'OccupancySensor', 'MotionSensor', 'ContactSensor', 'LightSensor']) Service[n] = makeService(n);
 
 class PlatformAccessory {
   constructor(displayName, UUID) {

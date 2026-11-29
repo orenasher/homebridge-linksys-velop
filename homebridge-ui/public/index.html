@@ -311,6 +311,25 @@
       durM: '{n} min',
       durH: '{h} h {m} min',
       labelInternet: 'Internet',
+      speedTitle: 'Internet speed',
+      speedRun: 'Run a speed test',
+      speedRunning: 'Testing... this takes about a minute.',
+      speedNone: 'No speed tests yet.',
+      speedUnsupported: 'This router has no speed test.',
+      speedNeedLogin: 'Enter the router address and password above first.',
+      speedDown: 'Download',
+      speedUp: 'Upload',
+      speedPing: 'Latency',
+      speedFailed: 'did not finish ({code})',
+      speedHistory: 'Earlier tests',
+      speedHistoryHint: 'The test runs on the router itself, the same as in the Linksys app. Tests run from the app show here too.',
+      speedSensor: 'Speed test in Apple Home',
+      speedSensorHint: 'A "Speed Test" switch that runs a test, and "Download" and "Upload" sensors with the speed in Mbps. Apple Home shows the number as lux.',
+      speedEvery: 'Test automatically',
+      speedEveryN: 'Every {n} hours',
+      speedEvery24: 'Once a day',
+      speedManual: 'Only when I ask',
+      labelSpeedtest: 'Speed Test',
     },
     he: {
       router: 'ראוטר',
@@ -492,6 +511,25 @@
       durM: '{n} דק׳',
       durH: '{h} שע׳ {m} דק׳',
       labelInternet: 'Internet',
+      speedTitle: 'מהירות אינטרנט',
+      speedRun: 'בדוק מהירות עכשיו',
+      speedRunning: 'בודק... זה לוקח בערך דקה.',
+      speedNone: 'עוד לא נעשו בדיקות מהירות.',
+      speedUnsupported: 'בראוטר הזה אין בדיקת מהירות.',
+      speedNeedLogin: 'קודם הזן למעלה את כתובת הראוטר והסיסמה.',
+      speedDown: 'הורדה',
+      speedUp: 'העלאה',
+      speedPing: 'השהיה',
+      speedFailed: 'לא הסתיימה ({code})',
+      speedHistory: 'בדיקות קודמות',
+      speedHistoryHint: 'הבדיקה רצה על הראוטר עצמו, כמו באפליקציית Linksys. גם בדיקות שהורצו מהאפליקציה מופיעות כאן.',
+      speedSensor: 'בדיקת מהירות ב-Apple Home',
+      speedSensorHint: 'מתג שמריץ בדיקה, ושני חיישנים שמראים את מהירות ההורדה וההעלאה. ב-Apple Home המספר מופיע כ-lux, והוא המהירות ב-Mbps.',
+      speedEvery: 'בדיקה אוטומטית',
+      speedEveryN: 'כל {n} שעות',
+      speedEvery24: 'פעם ביום',
+      speedManual: 'רק כשאני מבקש',
+      labelSpeedtest: 'Speed Test',
     },
   };
 
@@ -563,6 +601,7 @@
   // open: the parental card that is open; dev: the network device that is open; picker: where the emoji picker is open
   const view = { open: null, dev: null, picker: null, filter: 'all', search: '', limit: PAGE, options: false, clean: false, fixed: false, internet: false };
   // The internet outage log, read from the plugin's storage file when the box is opened.
+  const speed = { loaded: false, busy: false, running: false, supported: true, history: [], error: '' };
   const internet = { loaded: false, busy: false, outages: [], now: 0, error: '' };
   // The fixed-address box is for finding old addresses, so it starts with only the unconnected ones.
   const fixedBox = { confirm: false, busy: false, note: '', error: '', all: false };
@@ -1122,6 +1161,88 @@
       </div>`;
   }
 
+  // ------------------------------------------------------------------ speed test
+
+  const login = () => ({ host: cfg.host, port: cfg.port, username: cfg.username, password: cfg.password });
+  async function loadSpeed(run) {
+    if (speed.busy || !cfg.host || !cfg.password) return;
+    speed.busy = true;
+    speed.running = !!run;
+    speed.error = '';
+    render();
+    try {
+      const result = await hb.request('/speedtest', { ...login(), run: !!run });
+      speed.supported = result.supported !== false;
+      speed.history = Array.isArray(result.history) ? result.history : [];
+    } catch (e) {
+      speed.error = errText(e);
+    }
+    speed.loaded = true;
+    speed.busy = false;
+    speed.running = false;
+    render();
+  }
+
+  function renderSpeed() {
+    const last = speed.history[0];
+    const num = (v) => (v == null ? '—' : v >= 100 ? Math.round(v) : v);
+    const hours = cfg.speedTestHours === undefined ? 12 : Number(cfg.speedTestHours) || 0;
+    const big = (emoji, label, value, unit) => `
+      <div class="lv-grow" style="text-align:center;padding:.6rem .2rem;border-radius:.8rem;background:var(--lv-soft)">
+        <div class="lv-sub">${emoji} ${esc(label)}</div>
+        <div style="font-size:1.6rem;font-weight:700;line-height:1.2" class="lv-ltr">${esc(num(value))}</div>
+        <div class="lv-sub">${unit}</div>
+      </div>`;
+    const row = (r) => `
+      <div class="lv-edit">
+        <span class="lv-grow">
+          <div class="lv-name">${r.time ? `${esc(day(r.time))}, ${ltr(hhmm(r.time))}` : '—'}</div>
+          <div class="lv-sub">${r.ok ? ltr(`⬇️ ${num(r.down)} · ⬆️ ${num(r.up)} Mbps${r.latency != null ? ` · ${r.latency} ms` : ''}`) : esc(t('speedFailed', { code: r.exitCode || '?' }))}</div>
+        </span>
+      </div>`;
+    let content;
+    if (!cfg.host || !cfg.password) content = `<p class="lv-hint">${esc(t('speedNeedLogin'))}</p>`;
+    else if (!speed.loaded && !speed.busy) content = '';
+    else if (!speed.supported) content = `<p class="lv-hint">${esc(t('speedUnsupported'))}</p>`;
+    else {
+      const ok = speed.history.find((r) => r.ok);
+      content = `
+        ${ok ? `<div class="lv-row" style="margin-top:.8rem">${big('⬇️', t('speedDown'), ok.down, 'Mbps')}${big('⬆️', t('speedUp'), ok.up, 'Mbps')}${big('⏱️', t('speedPing'), ok.latency, 'ms')}</div>
+          <p class="lv-hint" style="margin:.35rem 0 0;text-align:center">${ok.time ? `${esc(day(ok.time))}, ${ltr(hhmm(ok.time))}` : ''}</p>`
+          : speed.loaded ? `<p class="lv-hint" style="margin-top:.8rem">${esc(t('speedNone'))}</p>` : ''}
+        <button type="button" class="btn btn-primary" style="margin-top:.8rem" data-act="speed-run" ${speed.busy ? 'disabled' : ''}>🚀 ${esc(t('speedRun'))}</button>
+        ${speed.running ? `<div class="lv-status lv-hint">${esc(t('speedRunning'))}</div>` : ''}
+        ${speed.history.length > 1 ? `
+          <div class="lv-sect">${esc(t('speedHistory'))}</div>
+          <p class="lv-hint">${esc(t('speedHistoryHint'))}</p>
+          <div class="lv-scroll">${speed.history.slice(1).map(row).join('')}</div>` : ''}`;
+    }
+    const body = !view.speed ? '' : `<div class="lv-body">
+        ${content}
+        ${speed.error ? `<div class="lv-err">${esc(speed.error)}</div>` : ''}
+        <label class="lv-switchrow">
+          <span style="font-size:1.3rem">🚀</span>
+          <span class="lv-grow"><b>${esc(t('speedSensor'))}</b><div class="lv-sub" style="white-space:normal">${esc(t('speedSensorHint'))}</div></span>
+          ${toggle(cfg.speedTest === true, 'data-ch="opt-bool" data-key="speedTest"')}
+        </label>
+        ${cfg.speedTest !== true ? '' : `
+          <label class="lv-label">${esc(t('speedEvery'))}</label>
+          <select class="form-select" data-ch="opt-hours" data-key="speedTestHours">
+            ${[3, 6, 12, 24, 0].map((n) => `<option value="${n}" ${n === hours ? 'selected' : ''}>${esc(n === 0 ? t('speedManual') : n === 24 ? t('speedEvery24') : t('speedEveryN', { n }))}</option>`).join('')}
+          </select>`}
+      </div>`;
+    const tag = speed.history.find((r) => r.ok);
+    return `
+      <div class="lv-box ${view.speed ? 'lv-open' : ''}" id="lv-speed">
+        <button type="button" class="lv-head" data-act="speed-open">
+          <span style="font-size:1.2rem">🚀</span>
+          <span class="lv-grow lv-name">${esc(t('speedTitle'))}</span>
+          ${tag ? `<span class="lv-tag lv-ltr">⬇ ${esc(num(tag.down))} Mbps</span>` : ''}
+          ${chevron}
+        </button>${body}
+      </div>`;
+  }
+
   function renderFixed() {
     if (!router || !router.dhcp) return '';
     const rows = fixedRows();
@@ -1299,7 +1420,7 @@
           <label class="lv-label">${esc(t('labels'))}</label>
           <div class="lv-row">${labelInput('pause')}${labelInput('schedule')}</div>
           <div class="lv-row" style="margin-top:.5rem">${labelInput('connected')}${labelInput('restart')}</div>
-          <div class="lv-row" style="margin-top:.5rem">${labelInput('internet')}<div class="lv-grow"></div></div>
+          <div class="lv-row" style="margin-top:.5rem">${labelInput('internet')}${labelInput('speedtest')}</div>
           <label class="lv-label">${esc(t('poll'))}</label>
           <input class="form-control lv-ltr" type="number" inputmode="numeric" min="5" max="3600" value="${esc(cfg.pollInterval || 15)}" data-in="opt-num" data-key="pollInterval">
           <label class="lv-label">${esc(t('offlineDelay'))}</label>
@@ -1353,6 +1474,7 @@
       ${renderNetwork(taken)}
       <div style="margin-top:1.8rem">
         ${renderInternet()}
+        ${renderSpeed()}
         ${renderFixed()}
         ${renderClean(taken)}
         ${renderOptions()}
@@ -1511,6 +1633,8 @@
       if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
+    if (act === 'speed-open') { view.speed = !view.speed; render(); if (view.speed && !speed.loaded) loadSpeed(false); return; }
+    if (act === 'speed-run') { loadSpeed(true); return; }
     if (act === 'internet-open') { view.internet = !view.internet; render(); if (view.internet) loadInternet(); return; }
     if (act === 'fixed-open') { view.fixed = !view.fixed; Object.assign(fixedBox, { confirm: false, note: '', error: '' }); render(); return; }
     if (act === 'fixed-all') { fixedBox.all = !fixedBox.all; render(); return; }
@@ -1643,6 +1767,7 @@
     }
     if (kind === 'opt-bool') { cfg[el.dataset.key] = el.checked; push(); render(); return; }
     if (kind === 'opt') { cfg[el.dataset.key] = el.value; push(); return; }
+    if (kind === 'opt-hours') { cfg[el.dataset.key] = Number(el.value) || 0; push(); return; }
     if (kind === 'opt-minutes') { const n = Number(el.value) || 0; if (n) cfg[el.dataset.key] = n; else delete cfg[el.dataset.key]; push(); return; }
     const item = current[Number(el.dataset.i)];
     if (!item) return;

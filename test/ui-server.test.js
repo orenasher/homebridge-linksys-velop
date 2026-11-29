@@ -353,3 +353,18 @@ test('settings screen server reads the internet outage log', async () => {
     if (before === undefined) delete process.env.HOMEBRIDGE_STORAGE_PATH; else process.env.HOMEBRIDGE_STORAGE_PATH = before;
   }
 });
+
+test('settings screen server runs the router speed test and lists its results', async (t) => {
+  const { speedTest } = require('../homebridge-ui/server');
+  const router = new MockRouter('secret');
+  const port = await router.listen();
+  t.after(() => router.close());
+  const login = { host: `127.0.0.1:${port}`, password: 'secret' };
+  assert.deepEqual((await speedTest(login)).history, []);
+  const done = await speedTest({ ...login, run: true, pollMs: 10 });
+  assert.equal(done.supported, true);
+  assert.deepEqual({ ok: done.result.ok, down: done.result.down, up: done.result.up, latency: done.result.latency }, { ok: true, down: 812.3, up: 95.4, latency: 9 });
+  assert.equal(done.history.length, 1);
+  router.noSpeedTest = true;
+  assert.equal((await speedTest(login)).supported, false);
+});

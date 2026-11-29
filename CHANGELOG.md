@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.10.0
+
+- Speed test, run by the router itself (the same test as in the Linksys app). The new **Internet speed** box on the settings screen shows the last result and earlier tests, with a button to run one.
+- Optional in Apple Home: a **Speed Test** switch that runs a test, and **Download** and **Upload** sensors with the speed in Mbps (shown as lux). Tests run every 12 hours by default.
+- `node cli.js <router-ip> speedtest` runs a test from the command line.
+- חדש: בדיקת מהירות שהראוטר מריץ בעצמו, כמו באפליקציית Linksys. בתיבה **מהירות אינטרנט** במסך ההגדרות רואים את התוצאה האחרונה ובדיקות קודמות, ויש כפתור להרצת בדיקה.
+- אפשרות ב-Apple Home: מתג **Speed Test** שמריץ בדיקה, וחיישנים **Download** ו-**Upload** עם המהירות ב-Mbps (מופיעה כ-lux). ברירת המחדל: בדיקה כל 12 שעות.
+
 ## 1.9.0
 
 - New **Internet** sensor in Apple Home: closed while the internet works, open while it is down. Turn on notifications for it in the Home app to hear about every outage.

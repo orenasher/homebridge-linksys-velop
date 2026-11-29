@@ -503,3 +503,38 @@ test('internet sensor is removed when it is switched off', async (t) => {
   const again = await boot(t, {}, { cached: [sensor] });
   assert.equal(again.api.registered.some((a) => a.displayName === 'Internet'), false);
 });
+
+test('speed test: the switch runs the router speed test and the sensors show Mbit/s', async (t) => {
+  const { acc, log, router, platform } = await boot(t, { speedTest: true, speedTestHours: 0 });
+  platform.speedPollMs = 20;
+  const accessory = acc('Speed Test');
+  const run = accessory.getServiceById(Service.Switch, 'speedtest-run').getCharacteristic(Characteristic.On);
+  const down = accessory.getServiceById(Service.LightSensor, 'download').getCharacteristic(Characteristic.CurrentAmbientLightLevel);
+  const up = accessory.getServiceById(Service.LightSensor, 'upload').getCharacteristic(Characteristic.CurrentAmbientLightLevel);
+  assert.equal(down.value, 0.0001, 'nothing measured yet');
+  await run.set(true);
+  assert.equal(run.value, true, 'on while the test runs');
+  await until(() => log.text().includes('Speed test: 812.3 Mbps download, 95.4 Mbps upload, 9 ms latency'), 3000);
+  assert.equal(down.value, 812.3);
+  assert.equal(up.value, 95.4);
+  assert.equal(run.value, false, 'off when done');
+  assert.equal(router.speed.length, 1);
+});
+
+test('speed test: shows the last result at start, and copes with a router without a speed test', async (t) => {
+  const r1 = new MockRouter('secret');
+  r1.speed.push({ resultID: 7, timestamp: '2026-11-29T10:00:00Z', speedTestResult: { resultID: 7, exitCode: 'Success', downloadBandwidth: 500000, uploadBandwidth: 50000, latency: 12 } });
+  t.after(() => r1.close());
+  const first = await boot(t, { speedTest: true, speedTestHours: 0 }, { router: r1 });
+  const level = () => first.acc('Speed Test').getServiceById(Service.LightSensor, 'download').getCharacteristic(Characteristic.CurrentAmbientLightLevel).value;
+  await until(() => level() === 500, 2000);
+
+  const r2 = new MockRouter('secret');
+  r2.noSpeedTest = true;
+  t.after(() => r2.close());
+  const second = await boot(t, { speedTest: true, speedTestHours: 0 }, { router: r2 });
+  await until(() => second.log.text().includes('this router has no speed test'), 2000);
+  await second.acc('Speed Test').getServiceById(Service.Switch, 'speedtest-run').getCharacteristic(Characteristic.On).set(true);
+  await sleep(700);
+  assert.equal(second.acc('Speed Test').getServiceById(Service.Switch, 'speedtest-run').getCharacteristic(Characteristic.On).value, false);
+});

@@ -6,6 +6,7 @@
 // so the plugin keeps working without installing any dependency.
 
 const { JnapClient, ACTIONS } = require('../lib/jnap');
+const { runSpeedTest, speedHistory, unsupported } = require('../lib/speedtest');
 const { normMac, ruleMacs, deviceView } = require('../lib/parental');
 const { describe, DAYS } = require('../lib/schedule');
 
@@ -262,6 +263,24 @@ async function forgetDevices(body) {
   return { removed, failed };
 }
 
+/** The router's speed-test results, newest first; with run: true, runs a new test first (about a minute). */
+async function speedTest(body) {
+  const host = String((body && body.host) || '').trim();
+  const password = String((body && body.password) || '');
+  if (!host || !password) throw new Error('Enter the router address and the admin password first.');
+  const client = new JnapClient({ host, port: body.port, username: body.username, password, timeout: 15000 });
+  try {
+    if (body.run) {
+      const { result } = await runSpeedTest(client, { pollMs: body.pollMs || 2000 });
+      return { supported: true, result, history: await speedHistory(client, 10) };
+    }
+    return { supported: true, history: await speedHistory(client, 10) };
+  } catch (e) {
+    if (unsupported(e)) return { supported: false, history: [] };
+    throw e;
+  }
+}
+
 /** The internet outages the plugin logged (in the Homebridge storage folder), newest first. */
 function internetLog() {
   const fs = require('fs');
@@ -279,7 +298,7 @@ function internetLog() {
   }
 }
 
-const handlers = { '/internet': internetLog, '/devices': listDevices, '/rename': renameDevice, '/fixed-ip': setFixedAddresses, '/forget': forgetDevices };
+const handlers = { '/speedtest': speedTest, '/internet': internetLog, '/devices': listDevices, '/rename': renameDevice, '/fixed-ip': setFixedAddresses, '/forget': forgetDevices };
 
 function start() {
   if (!process.send) {
@@ -303,4 +322,4 @@ function start() {
 
 if (require.main === module) start();
 
-module.exports = { internetLog, listDevices, renameDevice, setFixedAddresses, forgetDevices, reservationLabel, usableAddress };
+module.exports = { speedTest, internetLog, listDevices, renameDevice, setFixedAddresses, forgetDevices, reservationLabel, usableAddress };
