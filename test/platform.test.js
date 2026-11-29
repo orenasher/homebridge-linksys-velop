@@ -463,3 +463,43 @@ test('one tile: stops adding switches at the HomeKit limit instead of breaking t
   assert.ok(acc(GROUP).services.length <= 99);
   assert.match(log.text(), /Too many switches for a single tile/);
 });
+
+test('internet sensor: opens when the internet goes down, closes when it is back, and keeps a log', async (t) => {
+  const net = require('net');
+  let server = net.createServer((s) => s.destroy());
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const port = server.address().port;
+  t.after(() => server.close());
+  const { acc, dir, log, router } = await boot(t, {
+    internetSensor: true, internetInterval: 1, internetTargets: [`127.0.0.1:${port}`], internetRestartMinutes: 0.03,
+  });
+  const state = () => acc('Internet').getServiceById(Service.ContactSensor, 'internet').getCharacteristic(Characteristic.ContactSensorState).value;
+  const outages = () => JSON.parse(fs.readFileSync(path.join(dir, 'linksys-velop.json'), 'utf8')).outages || [];
+  await until(() => log.text().includes('the internet is up'), 5000);
+  assert.equal(state(), 0, 'closed while the internet works');
+
+  router.state.wanStatus = 'Disconnected';
+  await new Promise((r) => server.close(r));
+  await until(() => state() === 1, 8000);
+  assert.equal(outages().length, 1);
+  assert.equal(outages()[0].end, null);
+  assert.equal(outages()[0].reason, 'wan');
+  await until(() => router.rebooted === 1, 5000); // restarted once after the set time
+  await sleep(2500);
+  assert.equal(router.rebooted, 1, 'only once per outage');
+
+  server = net.createServer((s) => s.destroy());
+  await new Promise((r) => server.listen(port, '127.0.0.1', r));
+  await until(() => state() === 0, 5000);
+  await until(() => outages()[0].end, 2000);
+  assert.ok(outages()[0].end >= outages()[0].start);
+  assert.ok(log.text().includes('The internet is back after'));
+});
+
+test('internet sensor is removed when it is switched off', async (t) => {
+  const { api } = await boot(t, { internetSensor: true, internetInterval: 600, internetTargets: ['127.0.0.1:1'] });
+  const sensor = api.registered.find((a) => a.displayName === 'Internet');
+  assert.ok(sensor);
+  const again = await boot(t, {}, { cached: [sensor] });
+  assert.equal(again.api.registered.some((a) => a.displayName === 'Internet'), false);
+});

@@ -30,7 +30,28 @@ For every device you choose:
 | **Schedule** switch | On = the device follows its pause schedule, for example "pauses at 22:00". Off = no schedule. A device can have several schedules, each with its own switch. |
 | **Connected** sensor | Shows whether the device is connected to the network right now. |
 
-Optionally, a **Restart Router** switch.
+Optionally, a **Restart Router** switch and an **Internet** sensor.
+
+## Internet sensor
+
+An **Internet** sensor in Apple Home tells you when the home internet goes down and
+when it comes back.
+
+- **Closed** while the internet works, **open** while it is down. In the Home app,
+  turn on notifications for the sensor to get an alert on every outage and when it ends.
+- Every 30 seconds the plugin checks that a few well-known public servers (Cloudflare,
+  Google, Quad9, OpenDNS) answer. A failed check is repeated twice before it counts,
+  so a single lost packet does not set off an alert.
+- When the internet goes down, the router is asked why: its connection to the
+  provider is down, it is connected to the provider but the internet does not answer,
+  or the router itself does not answer.
+- Every outage is logged with its start, end, length and reason. The log is in the
+  **Internet** box of the settings screen, with a summary of the last 7 days.
+- Optional: restart the router automatically when the internet has been down for a
+  set number of minutes. It restarts once per outage.
+
+To turn it on: open the plugin settings, open **Internet**, turn on **Internet sensor
+in Apple Home**, tap Save and restart Homebridge.
 
 ## Choosing devices
 
@@ -214,6 +235,10 @@ Everything else is optional:
 | `pollInterval` | `15` | Seconds between refreshes. |
 | `offlineDelay` | `0` | Seconds a device must be gone before it shows as not connected. |
 | `syncAppFlags` | `true` | Keep the "Paused" label in the Linksys app in step. |
+| `internetSensor` | `false` | Add the Internet sensor. |
+| `internetInterval` | `30` | Seconds between internet checks. |
+| `internetRestartMinutes` | `0` | Restart the router when the internet has been down this many minutes. `0` = never. |
+| `internetTargets` | | Servers used for the check, as `"host:port"`. Default: `1.1.1.1:443`, `8.8.8.8:443`, `9.9.9.9:443`, `208.67.222.222:443`. |
 | `icons` | | Icons on the settings screen, by MAC address, for example `{ "AA:BB:CC:DD:EE:FF": "🎮" }`. Set from the settings screen. |
 
 ### The `devices` list
@@ -337,6 +362,21 @@ The tests run the plugin against a mock router and need nothing but Node.js.
 1. לוחצים על מכשיר ברשימה.
 2. מקלידים שם ב-**שם בראוטר** ויוצאים מהשדה. השם נשמר מיד בראוטר ומופיע גם באפליקציית Linksys.
 3. **קבע את ה-IP** נותן למכשיר תמיד את הכתובת שיש לו עכשיו. **שחרר IP** מבטל את זה.
+
+### חיישן אינטרנט
+
+חיישן **Internet** ב-Apple Home מודיע כשהאינטרנט בבית נופל וכשהוא חוזר.
+
+1. פותחים את הגדרות הפלאגין, ואת התיבה **אינטרנט**.
+2. מפעילים **חיישן אינטרנט ב-Apple Home**.
+3. אם רוצים, בוחרים אחרי כמה דקות של נפילה להפעיל מחדש את הראוטר אוטומטית (פעם אחת בכל נפילה).
+4. לוחצים **שמור** ומפעילים מחדש את Homebridge.
+5. באפליקציית הבית, בהגדרות החיישן, מפעילים התראות.
+
+- **סגור** = יש אינטרנט, **פתוח** = האינטרנט נפל.
+- כל 30 שניות הפלאגין בודק שכמה שרתים ציבוריים מוכרים עונים. בדיקה שנכשלה נבדקת שוב פעמיים לפני שהיא נחשבת, כדי שלא תהיה התראת שווא.
+- כשהאינטרנט נופל, הפלאגין שואל את הראוטר למה: החיבור לספק נפל, מחובר לספק אבל אין אינטרנט, או שהראוטר עצמו לא עונה.
+- כל נפילה נרשמת עם שעת התחלה, שעת סיום, משך וסיבה. היומן מופיע בתיבה **אינטרנט** במסך ההגדרות, עם סיכום של 7 הימים האחרונים.
 
 ### ניקוי
 

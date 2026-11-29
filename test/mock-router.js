@@ -130,6 +130,8 @@ class MockRouter {
         s.lan = { ...s.lan, ...JSON.parse(JSON.stringify(request)) };
         return { result: 'OK', output: {}, ...(this.lanSideEffects ? { sideEffects: this.lanSideEffects } : {}) };
       }
+      case 'router/GetWANStatus3':
+        return { result: 'OK', output: { wanStatus: this.state.wanStatus || 'Connected', wanConnection: { ipAddress: '192.0.2.10' } } };
       case 'core/Reboot':
         this.rebooted++;
         return { result: 'OK', output: {} };

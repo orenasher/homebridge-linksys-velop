@@ -331,3 +331,25 @@ test('settings screen server tells how each device is connected', async (t) => {
   assert.equal(night.week.length, 7);
   assert.equal(night.week[0], '0'.repeat(12) + '1'.repeat(32) + '0'.repeat(4));
 });
+
+test('settings screen server reads the internet outage log', async () => {
+  const fs = require('fs');
+  const os = require('os');
+  const path = require('path');
+  const { internetLog } = require('../homebridge-ui/server');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'velop-ui-'));
+  const before = process.env.HOMEBRIDGE_STORAGE_PATH;
+  process.env.HOMEBRIDGE_STORAGE_PATH = dir;
+  try {
+    assert.deepEqual(internetLog().outages, []);
+    fs.writeFileSync(path.join(dir, 'linksys-velop.json'), JSON.stringify({ devices: {}, outages: [
+      { start: 1000, end: 61000, reason: 'wan' }, { start: 90000, end: null, reason: 'internet', restarted: true },
+    ] }));
+    const { outages } = internetLog();
+    assert.deepEqual(outages.map((o) => o.start), [90000, 1000], 'newest first');
+    assert.equal(outages[0].end, null);
+    assert.equal(outages[0].restarted, true);
+  } finally {
+    if (before === undefined) delete process.env.HOMEBRIDGE_STORAGE_PATH; else process.env.HOMEBRIDGE_STORAGE_PATH = before;
+  }
+});

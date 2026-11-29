@@ -290,6 +290,27 @@
       saveNote: 'Tap Save below and restart Homebridge for changes to take effect.',
       language: 'Language',
       testedOn: 'Tested on the Linksys Velop MX4200 only.',
+      internetTitle: 'Internet',
+      internetSensor: 'Internet sensor in Apple Home',
+      internetSensorHint: 'Closed while the internet works, open while it is down. Turn on notifications for this sensor in the Home app to hear about every outage and when it is over.',
+      internetRestart: 'Restart the router when the internet has been down for',
+      restartNever: 'Never',
+      minutes: '{n} minutes',
+      internetLog: 'Outages',
+      internetNone: 'No outages logged.',
+      internetOffNote: 'Turn on the sensor, tap Save and restart Homebridge to start watching the internet.',
+      internetDown: 'The internet is down since {time}',
+      internetSummary: 'Last 7 days: {n} outages, {d} in all.',
+      internetSummary0: 'No outages in the last 7 days.',
+      reasonWan: 'connection to the provider down',
+      reasonInternet: 'connected to the provider, no internet',
+      reasonRouter: 'router not answering',
+      restartedTag: 'router restarted',
+      ongoing: 'still down',
+      durS: '{n} sec',
+      durM: '{n} min',
+      durH: '{h} h {m} min',
+      labelInternet: 'Internet',
     },
     he: {
       router: 'ראוטר',
@@ -450,6 +471,27 @@
       saveNote: 'לחץ על שמור למטה והפעל מחדש את Homebridge כדי שהשינויים ייכנסו לתוקף.',
       language: 'שפה',
       testedOn: 'נבדק על Linksys Velop MX4200 בלבד.',
+      internetTitle: 'אינטרנט',
+      internetSensor: 'חיישן אינטרנט ב-Apple Home',
+      internetSensorHint: 'סגור כשהאינטרנט עובד, פתוח כשהוא נופל. הפעל התראות לחיישן הזה באפליקציית הבית כדי לדעת על כל נפילה ועל החזרה.',
+      internetRestart: 'הפעל מחדש את הראוטר כשהאינטרנט נפל כבר',
+      restartNever: 'אף פעם',
+      minutes: '{n} דקות',
+      internetLog: 'נפילות',
+      internetNone: 'לא נרשמו נפילות.',
+      internetOffNote: 'הפעל את החיישן, לחץ שמור והפעל מחדש את Homebridge כדי להתחיל לעקוב אחרי האינטרנט.',
+      internetDown: 'האינטרנט נפל מאז {time}',
+      internetSummary: '7 הימים האחרונים: {n} נפילות, {d} בסך הכול.',
+      internetSummary0: 'אין נפילות ב-7 הימים האחרונים.',
+      reasonWan: 'החיבור לספק נפל',
+      reasonInternet: 'מחובר לספק, אין אינטרנט',
+      reasonRouter: 'הראוטר לא עונה',
+      restartedTag: 'הראוטר הופעל מחדש',
+      ongoing: 'עדיין נפול',
+      durS: '{n} שנ׳',
+      durM: '{n} דק׳',
+      durH: '{h} שע׳ {m} דק׳',
+      labelInternet: 'Internet',
     },
   };
 
@@ -519,7 +561,9 @@
   let busy = false;
   let current = []; // the parental-controls list as last rendered
   // open: the parental card that is open; dev: the network device that is open; picker: where the emoji picker is open
-  const view = { open: null, dev: null, picker: null, filter: 'all', search: '', limit: PAGE, options: false, clean: false, fixed: false };
+  const view = { open: null, dev: null, picker: null, filter: 'all', search: '', limit: PAGE, options: false, clean: false, fixed: false, internet: false };
+  // The internet outage log, read from the plugin's storage file when the box is opened.
+  const internet = { loaded: false, busy: false, outages: [], now: 0, error: '' };
   // The fixed-address box is for finding old addresses, so it starts with only the unconnected ones.
   const fixedBox = { confirm: false, busy: false, note: '', error: '', all: false };
   // Cleaning up old devices: which ones are ticked (null = the default choice), and where the removal stands.
@@ -996,6 +1040,88 @@
     }).sort((a, b) => (rank[a.state] - rank[b.state]) || a.name.localeCompare(b.name, lang));
   }
 
+  // ------------------------------------------------------------------ internet
+
+  function dur(ms) {
+    const s = Math.max(1, Math.round(ms / 1000));
+    if (s < 60) return t('durS', { n: s });
+    const m = Math.round(s / 60);
+    if (m < 60) return t('durM', { n: m });
+    return t('durH', { h: Math.floor(m / 60), m: m % 60 });
+  }
+  const hhmm = (ms) => new Date(ms).toTimeString().slice(0, 5);
+  function day(ms) {
+    try {
+      return new Date(ms).toLocaleDateString(lang === 'he' ? 'he-IL' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'numeric' });
+    } catch (e) { return new Date(ms).toISOString().slice(0, 10); }
+  }
+  const REASON_KEY = { wan: 'reasonWan', internet: 'reasonInternet', router: 'reasonRouter' };
+
+  async function loadInternet() {
+    if (internet.busy) return;
+    internet.busy = true;
+    try {
+      const result = await hb.request('/internet', {});
+      internet.outages = Array.isArray(result.outages) ? result.outages : [];
+      internet.now = result.now || Date.now();
+      internet.error = '';
+    } catch (e) {
+      internet.error = errText(e);
+    }
+    internet.loaded = true;
+    internet.busy = false;
+    render();
+  }
+
+  function renderInternet() {
+    const on = cfg.internetSensor === true;
+    const now = internet.now || Date.now();
+    const list = internet.outages;
+    const down = list.length && !list[0].end ? list[0] : null;
+    const week = list.filter((o) => (o.end || now) > now - 7 * 864e5);
+    const total = week.reduce((sum, o) => sum + Math.max(0, Math.min(o.end || now, now) - Math.max(o.start, now - 7 * 864e5)), 0);
+    const minutes = [0, 3, 5, 10, 15, 30, 60];
+    const restart = Number(cfg.internetRestartMinutes) || 0;
+    const row = (o) => `
+      <div class="lv-edit">
+        <span style="font-size:1.1rem">${o.end ? '🔴' : '⛔'}</span>
+        <span class="lv-grow">
+          <div class="lv-name">${esc(day(o.start))}, ${ltr(o.end ? `${hhmm(o.start)}–${hhmm(o.end)}` : hhmm(o.start))}</div>
+          <div class="lv-sub">${esc([t(REASON_KEY[o.reason] || 'reasonInternet'), o.restarted ? t('restartedTag') : ''].filter(Boolean).join(' · '))}</div>
+        </span>
+        <span class="lv-chip ${o.end ? '' : 'red'}">${esc(o.end ? dur(o.end - o.start) : t('ongoing'))}</span>
+      </div>`;
+    const body = !view.internet ? '' : `<div class="lv-body">
+        <label class="lv-switchrow">
+          <span style="font-size:1.3rem">🌐</span>
+          <span class="lv-grow"><b>${esc(t('internetSensor'))}</b><div class="lv-sub" style="white-space:normal">${esc(t('internetSensorHint'))}</div></span>
+          ${toggle(on, 'data-ch="opt-bool" data-key="internetSensor"')}
+        </label>
+        <label class="lv-label">${esc(t('internetRestart'))}</label>
+        <select class="form-select" data-ch="opt-minutes" data-key="internetRestartMinutes">
+          ${minutes.map((n) => `<option value="${n}" ${n === restart ? 'selected' : ''}>${esc(n ? t('minutes', { n }) : t('restartNever'))}</option>`).join('')}
+        </select>
+        <p class="lv-hint" style="margin:.3rem 0 0">${esc(t('rebootHint'))}</p>
+        <div class="lv-sect">${esc(t('internetLog'))}</div>
+        ${internet.error ? `<div class="lv-err">${esc(internet.error)}</div>` : ''}
+        ${!internet.loaded ? `<p class="lv-hint">${esc(t('loading'))}</p>` : `
+          ${down ? `<div class="lv-chips" style="margin-bottom:.5rem"><span class="lv-chip red">⛔ ${esc(t('internetDown', { time: `${day(down.start)}, \u2066${hhmm(down.start)}\u2069` }))}</span></div>` : ''}
+          <p class="lv-hint">${esc(week.length ? t('internetSummary', { n: week.length, d: dur(total) }) : t('internetSummary0'))}</p>
+          ${list.length ? `<div class="lv-scroll" id="lv-internet-list">${list.slice(0, 100).map(row).join('')}</div>`
+            : `<p class="lv-hint">${esc(t(on ? 'internetNone' : 'internetOffNote'))}</p>`}`}
+      </div>`;
+    const tag = !internet.loaded ? '' : down ? `<span class="lv-chip red">⛔</span>` : week.length ? `<span class="lv-tag">${week.length}</span>` : '';
+    return `
+      <div class="lv-box ${view.internet ? 'lv-open' : ''}" id="lv-internet" style="margin-top:1.4rem">
+        <button type="button" class="lv-head" data-act="internet-open">
+          <span style="font-size:1.2rem">🌐</span>
+          <span class="lv-grow lv-name">${esc(t('internetTitle'))}</span>
+          ${tag}
+          ${chevron}
+        </button>${body}
+      </div>`;
+  }
+
   function renderFixed() {
     if (!router || !router.dhcp) return '';
     const rows = fixedRows();
@@ -1025,7 +1151,7 @@
         ${fixedBox.error ? `<div class="lv-err">${esc(fixedBox.error)}</div>` : ''}
       </div>`;
     return `
-      <div class="lv-box ${view.fixed ? 'lv-open' : ''}" id="lv-fixed" style="margin-top:1.4rem">
+      <div class="lv-box ${view.fixed ? 'lv-open' : ''}" id="lv-fixed">
         <button type="button" class="lv-head" data-act="fixed-open">
           <span style="font-size:1.2rem">📌</span>
           <span class="lv-grow lv-name">${esc(t('fixedTitle'))}</span>
@@ -1173,6 +1299,7 @@
           <label class="lv-label">${esc(t('labels'))}</label>
           <div class="lv-row">${labelInput('pause')}${labelInput('schedule')}</div>
           <div class="lv-row" style="margin-top:.5rem">${labelInput('connected')}${labelInput('restart')}</div>
+          <div class="lv-row" style="margin-top:.5rem">${labelInput('internet')}<div class="lv-grow"></div></div>
           <label class="lv-label">${esc(t('poll'))}</label>
           <input class="form-control lv-ltr" type="number" inputmode="numeric" min="5" max="3600" value="${esc(cfg.pollInterval || 15)}" data-in="opt-num" data-key="pollInterval">
           <label class="lv-label">${esc(t('offlineDelay'))}</label>
@@ -1225,6 +1352,7 @@
 
       ${renderNetwork(taken)}
       <div style="margin-top:1.8rem">
+        ${renderInternet()}
         ${renderFixed()}
         ${renderClean(taken)}
         ${renderOptions()}
@@ -1383,6 +1511,7 @@
       if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
+    if (act === 'internet-open') { view.internet = !view.internet; render(); if (view.internet) loadInternet(); return; }
     if (act === 'fixed-open') { view.fixed = !view.fixed; Object.assign(fixedBox, { confirm: false, note: '', error: '' }); render(); return; }
     if (act === 'fixed-all') { fixedBox.all = !fixedBox.all; render(); return; }
     if (act === 'fixed-release') { releaseFixed([el.dataset.mac]); return; }
@@ -1514,6 +1643,7 @@
     }
     if (kind === 'opt-bool') { cfg[el.dataset.key] = el.checked; push(); render(); return; }
     if (kind === 'opt') { cfg[el.dataset.key] = el.value; push(); return; }
+    if (kind === 'opt-minutes') { const n = Number(el.value) || 0; if (n) cfg[el.dataset.key] = n; else delete cfg[el.dataset.key]; push(); return; }
     const item = current[Number(el.dataset.i)];
     if (!item) return;
     const device = own(item);

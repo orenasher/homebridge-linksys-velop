@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.9.0
+
+- New **Internet** sensor in Apple Home: closed while the internet works, open while it is down. Turn on notifications for it in the Home app to hear about every outage.
+- Every outage is logged with its start, end, length and reason (provider connection down, no internet through the provider, or router not answering). See it in the new **Internet** box of the settings screen.
+- Optional: restart the router automatically when the internet has been down for a set number of minutes.
+- חדש: חיישן **אינטרנט** ב-Apple Home. סגור כשיש אינטרנט, פתוח כשהאינטרנט נופל. מפעילים לו התראות באפליקציית הבית כדי לדעת על כל נפילה.
+- כל נפילה נרשמת עם שעת התחלה, שעת סיום, משך וסיבה. היומן נמצא בתיבה **אינטרנט** החדשה במסך ההגדרות.
+- אפשרות: הפעלה מחדש אוטומטית של הראוטר כשהאינטרנט נפל כבר מספר דקות שבוחרים.
+
 ## 1.8.2
 
 - New versions are published to npm straight from GitHub (verified, with provenance). Nothing changes in the plugin itself.

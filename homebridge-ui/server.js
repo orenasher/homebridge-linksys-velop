@@ -262,7 +262,24 @@ async function forgetDevices(body) {
   return { removed, failed };
 }
 
-const handlers = { '/devices': listDevices, '/rename': renameDevice, '/fixed-ip': setFixedAddresses, '/forget': forgetDevices };
+/** The internet outages the plugin logged (in the Homebridge storage folder), newest first. */
+function internetLog() {
+  const fs = require('fs');
+  const path = require('path');
+  const os = require('os');
+  const dir = process.env.HOMEBRIDGE_STORAGE_PATH || path.join(os.homedir(), '.homebridge');
+  try {
+    const data = JSON.parse(fs.readFileSync(path.join(dir, 'linksys-velop.json'), 'utf8'));
+    const outages = (Array.isArray(data.outages) ? data.outages : [])
+      .filter((o) => o && Number.isFinite(o.start))
+      .map((o) => ({ start: o.start, end: Number.isFinite(o.end) ? o.end : null, reason: String(o.reason || ''), restarted: !!o.restarted }));
+    return { outages: outages.reverse(), now: Date.now() };
+  } catch (e) {
+    return { outages: [], now: Date.now() };
+  }
+}
+
+const handlers = { '/internet': internetLog, '/devices': listDevices, '/rename': renameDevice, '/fixed-ip': setFixedAddresses, '/forget': forgetDevices };
 
 function start() {
   if (!process.send) {
@@ -286,4 +303,4 @@ function start() {
 
 if (require.main === module) start();
 
-module.exports = { listDevices, renameDevice, setFixedAddresses, forgetDevices, reservationLabel, usableAddress };
+module.exports = { internetLog, listDevices, renameDevice, setFixedAddresses, forgetDevices, reservationLabel, usableAddress };

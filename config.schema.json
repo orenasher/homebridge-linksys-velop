@@ -98,6 +98,31 @@
         "default": false,
         "description": "Restarting the main node takes the whole network down for a few minutes."
       },
+      "internetSensor": {
+        "title": "Add an Internet sensor (closed = the internet works, open = it is down)",
+        "type": "boolean",
+        "default": false
+      },
+      "internetInterval": {
+        "title": "Seconds between internet checks",
+        "type": "integer",
+        "default": 30,
+        "minimum": 10,
+        "maximum": 600
+      },
+      "internetRestartMinutes": {
+        "title": "Restart the router when the internet has been down this many minutes (0 = never)",
+        "type": "integer",
+        "default": 0,
+        "minimum": 0
+      },
+      "internetTargets": {
+        "title": "Servers used to check the internet (host:port)",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
       "pauseSwitchMode": {
         "title": "Pause switch direction",
         "type": "string",
@@ -285,6 +310,11 @@
             "title": "Restart switch",
             "type": "string",
             "placeholder": "Restart Router"
+          },
+          "internet": {
+            "title": "Internet sensor",
+            "type": "string",
+            "placeholder": "Internet"
           }
         }
       },
