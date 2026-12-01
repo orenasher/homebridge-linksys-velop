@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.10.1
+
+- ✅ **Node.js 26 support** – the plugin is now marked compatible with Node 26 in Homebridge UI. No code changes.
+- ✅ **תמיכה ב‑Node.js 26** – הפלאגין מסומן עכשיו כתואם ל‑Node 26 ב‑Homebridge UI. אין שינוי בקוד, והעדכון בטוח לחלוטין.
+
 ## 1.10.0
 
 - Speed test, run by the router itself (the same test as in the Linksys app). The new **Internet speed** box on the settings screen shows the last result and earlier tests, with a button to run one.
