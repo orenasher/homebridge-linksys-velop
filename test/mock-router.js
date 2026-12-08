@@ -162,6 +162,10 @@ class MockRouter {
         return { result: 'OK', output: { rules: JSON.parse(JSON.stringify(s.forwards || [])) } };
       case 'wirelessap/GetRadioInfo':
         return { result: 'OK', output: { radios: (s.radios || [{ radioID: 'RADIO_5GHz', settings: { isEnabled: true, ssid: 'Home', security: 'WPA2/WPA3-Mixed-Personal', broadcastSSID: true, channel: 36, wpaPersonalSettings: { passphrase: 'hunter22' } } }]) } };
+      case 'nodes/firmwareupdate/GetFirmwareUpdateStatus':
+        return { result: 'OK', output: { firmwareUpdateStatus: [{ deviceUUID: 'node-1', lastSuccessfulCheckTime: '2026-12-08T10:00:00Z', availableUpdate: s.firmwareUpdate || null }] } };
+      case 'core/GetDeviceInfo':
+        return { result: 'OK', output: { modelNumber: 'MX42', firmwareVersion: '1.0.10.216620' } };
       case 'core/Reboot':
         this.rebooted++;
         return { result: 'OK', output: {} };

@@ -198,6 +198,79 @@
         "minimum": 1,
         "maximum": 1440
       },
+      "securitySpoof": {
+        "title": "Alert: another device impersonates the router (ARP spoofing)",
+        "type": "boolean",
+        "default": true
+      },
+      "securityDhcp": {
+        "title": "Alert: a second (rogue) DHCP server on the network",
+        "type": "boolean",
+        "default": true
+      },
+      "securityDhcpMinutes": {
+        "title": "Ask for a DHCP offer every (minutes)",
+        "type": "integer",
+        "default": 15,
+        "minimum": 5,
+        "maximum": 1440
+      },
+      "securityFirmware": {
+        "title": "Sensor: a router firmware update is waiting",
+        "type": "boolean",
+        "default": true
+      },
+      "securityUiLogins": {
+        "title": "Alert: wrong passwords in Homebridge UI",
+        "type": "boolean",
+        "default": true
+      },
+      "securityHomebridgeLog": {
+        "title": "Homebridge log file",
+        "type": "string",
+        "placeholder": "<storage>/homebridge.log"
+      },
+      "securityDnsType": {
+        "title": "Dangerous-site alerts from a DNS filter",
+        "type": "string",
+        "oneOf": [
+          {
+            "title": "AdGuard Home",
+            "enum": [
+              "adguard"
+            ]
+          },
+          {
+            "title": "Pi-hole (v6)",
+            "enum": [
+              "pihole"
+            ]
+          }
+        ]
+      },
+      "securityDnsUrl": {
+        "title": "AdGuard Home / Pi-hole address",
+        "type": "string",
+        "placeholder": "http://192.168.1.2:3000"
+      },
+      "securityDnsUser": {
+        "title": "AdGuard Home user name",
+        "type": "string"
+      },
+      "securityDnsPassword": {
+        "title": "AdGuard Home / Pi-hole password",
+        "type": "string",
+        "x-schema-form": {
+          "type": "password"
+        }
+      },
+      "securityDnsSeconds": {
+        "title": "Read the DNS filter every (seconds)",
+        "type": "integer",
+        "default": 60,
+        "minimum": 10,
+        "maximum": 3600
+      },
       "securitySensorType": {
         "title": "Security sensor type",
         "type": "string",
@@ -236,13 +309,13 @@
         "default": "en",
         "oneOf": [
           {
-            "title": "English (Unknown Device, Network Scan, Login Attempt, Router Settings Changed)",
+            "title": "English (Unknown Device, Network Scan, Router Impersonation...)",
             "enum": [
               "en"
             ]
           },
           {
-            "title": "עברית (מכשיר לא מוכר, סריקת רשת, ניסיון התחברות, שינוי בהגדרות הראוטר)",
+            "title": "עברית (מכשיר לא מוכר, סריקת רשת, התחזות לראוטר...)",
             "enum": [
               "he"
             ]

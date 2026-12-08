@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.12.0
+
+**What's new**
+
+- 🛡️ Five more security alerts, each with its own sensor in the **Security** tile:
+  - 🎭 **Router Impersonation** – another device answers for the router's address (ARP spoofing, a man-in-the-middle attack).
+  - 🧭 **Rogue DHCP Server** – a second device hands out addresses. Checked by device addresses, and by asking for an offer every 15 minutes.
+  - ⬆️ **Router Update Available** – on while a router firmware update is waiting. Turning off automatic updates is also a router-settings alert.
+  - 🖥️ **Homebridge UI Login** – repeated wrong passwords on the Homebridge UI login page, or a lockout.
+  - ☣️ **Dangerous Site** – a device tries to reach a malware, phishing or scam site, read from AdGuard Home or Pi-hole (v6).
+- The **Security alerts** box shows each new check, its status and any one-time command it needs.
+- All new alerts are on when security alerts are on (Dangerous Site only after choosing AdGuard Home or Pi-hole). Existing tiles and automations are not touched.
+
+**מה חדש**
+
+- 🛡️ חמש התראות אבטחה חדשות, לכל אחת חיישן משלה באריח **אבטחה**:
+  - 🎭 **התחזות לראוטר** – מכשיר אחר עונה בשם הכתובת של הראוטר (ARP spoofing, מתקפת אדם באמצע).
+  - 🧭 **שרת DHCP זר** – מכשיר נוסף מחלק כתובות. נבדק לפי כתובות המכשירים, ובבקשת כתובת כל 15 דקות.
+  - ⬆️ **עדכון לראוטר** – דולק כל עוד יש עדכון קושחה שמחכה. כיבוי העדכון האוטומטי הוא גם התראת שינוי בהגדרות הראוטר.
+  - 🖥️ **כניסה ל Homebridge UI** – סיסמאות שגויות חוזרות במסך הכניסה של Homebridge UI, או נעילת משתמש.
+  - ☣️ **אתר מסוכן** – מכשיר מנסה להגיע לאתר נוזקה, פישינג או הונאה, לפי AdGuard Home או Pi-hole (v6).
+- התיבה **התראות אבטחה** מראה כל בדיקה חדשה, את המצב שלה ואת הפקודה החד-פעמית אם היא צריכה.
+- כל ההתראות החדשות דלוקות כשהתראות האבטחה מופעלות (אתר מסוכן רק אחרי שבוחרים AdGuard Home או Pi-hole). האריחים והאוטומציות הקיימים לא נוגעים.
+
 ## 1.11.0
 
 **What's new**

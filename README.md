@@ -78,16 +78,22 @@ can tell them apart, give each its own notification and build an automation on e
 | **Unknown Device** | A device the plugin has never seen connects to your network (Wi-Fi or cable, and optionally the guest network). |
 | **Network Scan** | Something on your network knocks on a decoy port on the Homebridge machine. Nothing in a normal home uses these ports, so this is a device looking for a way in: an intruder on your Wi-Fi or an infected device. |
 | **Login Attempt** | Someone types wrong passwords over SSH to the Homebridge machine again and again, or logs in over SSH from outside the home. |
-| **Router Settings Changed** | A security setting on the router changes: port forwarding (a port opened to the internet), DMZ, UPnP, firewall, remote management, DNS servers, Wi-Fi security, the guest network or WPS. |
+| **Router Settings Changed** | A security setting on the router changes: port forwarding (a port opened to the internet), DMZ, UPnP, firewall, remote management, DNS servers, Wi-Fi security, the guest network, WPS or automatic updates. |
+| **Router Impersonation** | Another device starts answering for the router's address. That is how a man-in-the-middle attack (ARP spoofing) reads the traffic of the home. |
+| **Rogue DHCP Server** | A second device on the network hands out addresses, so it can route your devices through itself. |
+| **Router Update Available** | On while a firmware update for the router is waiting to be installed. |
+| **Homebridge UI Login** | Wrong passwords on the Homebridge UI login page again and again, or the UI locks a user out. |
+| **Dangerous Site** | A device tries to reach a malware, phishing or scam site. Needs AdGuard Home or Pi-hole on your network. |
 
 The sensor names can be in English or in Hebrew (מכשיר לא מוכר, סריקת רשת, ניסיון התחברות,
-שינוי בהגדרות הראוטר). They are motion sensors by default (contact or occupancy can be chosen)
+שינוי בהגדרות הראוטר, התחזות לראוטר, שרת DHCP זר, עדכון לראוטר, כניסה ל Homebridge UI, אתר מסוכן). They are motion sensors by default (contact or occupancy can be chosen)
 and stay set off for 60 seconds.
 
 ### Setting it up, step by step
 
 1. Open the plugin settings and the **Security alerts** box.
-2. Turn on **Security alerts in Apple Home**. All four alerts are on; turn off any you don't want.
+2. Turn on **Security alerts in Apple Home**. Every alert is on; turn off any you don't want.
+   For **Dangerous sites**, choose AdGuard Home or Pi-hole and enter its address and password.
 3. Choose the language of the sensor names.
 4. Tap **Save** and restart Homebridge.
 5. In the Home app, open each sensor's settings and turn on **Notifications**. Then add automations if you like.
@@ -115,6 +121,24 @@ and stay set off for 60 seconds.
   settings and compares them with the last reading. Wi-Fi passwords and other secrets are never
   read into the log or saved. If you made the change yourself, ignore the alert.
   `node cli.js <router-ip> security` shows exactly what is watched on your router.
+- **Router impersonation.** The plugin talks to the router every few seconds, so this machine always
+  knows which network card answers for the router's address. The first one seen (and any Velop node)
+  is the real router. If another card takes over, the sensor goes off with that device's address and name.
+- **Rogue DHCP server.** Two checks. Every device connected to the router must have an address from the
+  router's own network; one that does not got it from someone else. And every 15 minutes the plugin asks
+  for an address and sees who answers (nothing is leased). The second check needs permission to use
+  port 68; without it only the first one runs, and the settings screen shows the one-time command that
+  allows it.
+- **Router update available.** Read from the router (every mesh node). The sensor stays on until the
+  update is installed. Turning off automatic updates on the router is also a **Router Settings Changed** alert.
+- **Homebridge UI logins.** The plugin reads the Homebridge log for the UI's own messages about wrong
+  passwords. 3 within 10 minutes (the same number as for SSH) set off the sensor, and so does a lockout.
+  The Homebridge UI does not log the address of whoever tried.
+- **Dangerous sites.** The plugin reads the blocked requests of AdGuard Home or Pi-hole (version 6) every
+  minute. Only blocks by a security list count: AdGuard's *Browsing security*, or a block list whose name
+  says malware, phishing, scam, threat, abuse and so on. Ad blocking never sets it off. Turn on *Browsing
+  security* in AdGuard Home, or add a security list to Pi-hole (for example URLhaus or Phishing Army).
+  Your devices must use AdGuard Home or Pi-hole as their DNS server (set it in the router's DHCP settings).
 
 Every alert is kept in a list in the **Security alerts** box, with the time and the details,
 and is written to the Homebridge log as `SECURITY ALERT: ...`.
@@ -473,7 +497,12 @@ The tests run the plugin against a mock router and need nothing but Node.js.
 | **מכשיר לא מוכר** | מכשיר שהפלאגין לא ראה אף פעם מתחבר לרשת (Wi-Fi או כבל, ואם רוצים גם רשת האורחים). |
 | **סריקת רשת** | מכשיר ברשת מנסה פורט מלכודת במחשב של Homebridge. אף מכשיר בבית רגיל לא משתמש בפורטים האלה, אז זה מכשיר שמחפש דרך פנימה: פורץ שנכנס ל-Wi-Fi או מכשיר נגוע. |
 | **ניסיון התחברות** | מישהו מקליד שוב ושוב סיסמה שגויה ב-SSH למחשב של Homebridge, או מתחבר ב-SSH מחוץ לבית. |
-| **שינוי בהגדרות הראוטר** | הגדרת אבטחה בראוטר השתנתה: הפניית פורטים (פורט שנפתח לאינטרנט), DMZ, UPnP, חומת אש, ניהול מרחוק, שרתי DNS, אבטחת ה-Wi-Fi, רשת האורחים או WPS. |
+| **שינוי בהגדרות הראוטר** | הגדרת אבטחה בראוטר השתנתה: הפניית פורטים (פורט שנפתח לאינטרנט), DMZ, UPnP, חומת אש, ניהול מרחוק, שרתי DNS, אבטחת ה-Wi-Fi, רשת האורחים, WPS או עדכונים אוטומטיים. |
+| **התחזות לראוטר** | מכשיר אחר מתחיל לענות בשם הכתובת של הראוטר. כך עובדת מתקפת "אדם באמצע" (ARP spoofing) שקוראת את התעבורה בבית. |
+| **שרת DHCP זר** | מכשיר נוסף ברשת מחלק כתובות, וכך יכול להעביר דרכו את המכשירים שלך. |
+| **עדכון לראוטר** | דולק כל עוד יש עדכון קושחה לראוטר שמחכה להתקנה. |
+| **כניסה ל Homebridge UI** | סיסמאות שגויות חוזרות במסך הכניסה של Homebridge UI, או משתמש שננעל. |
+| **אתר מסוכן** | מכשיר מנסה להגיע לאתר נוזקה, פישינג או הונאה. דורש AdGuard Home או Pi-hole ברשת. |
 
 שמות החיישנים יכולים להיות בעברית או באנגלית (Unknown Device, Network Scan, Login Attempt,
 Router Settings Changed). ברירת המחדל: חיישני תנועה (אפשר לבחור מגע או נוכחות), שנשארים מופעלים 60 שניות.
@@ -481,7 +510,8 @@ Router Settings Changed). ברירת המחדל: חיישני תנועה (אפש
 **הפעלה, שלב אחר שלב:**
 
 1. פותחים את הגדרות הפלאגין, ואת התיבה **התראות אבטחה**.
-2. מפעילים **התראות אבטחה ב-Apple Home**. כל ארבע ההתראות דלוקות; מכבים את מה שלא רוצים.
+2. מפעילים **התראות אבטחה ב-Apple Home**. כל ההתראות דלוקות; מכבים את מה שלא רוצים.
+   ל**אתרים מסוכנים** בוחרים AdGuard Home או Pi-hole וממלאים כתובת וסיסמה.
 3. בוחרים את שפת שמות החיישנים.
 4. לוחצים **שמור** ומפעילים מחדש את Homebridge.
 5. באפליקציית הבית, בהגדרות של כל חיישן, מפעילים **התראות**. אחר כך אפשר להוסיף אוטומציות.
@@ -492,6 +522,11 @@ Router Settings Changed). ברירת המחדל: חיישני תנועה (אפש
 - **סריקת רשת.** הפלאגין מאזין לפורטים 2323, 3389 ו-5900 (אפשר לשנות). כל ניסיון להתחבר אליהם הוא התראה, עם הכתובת והשם של המכשיר שניסה. אם אפליקציה שלך סורקת את הרשת בכוונה (למשל Fing), לוחצים **התעלם מהכתובת הזו**. אי אפשר להשתמש בפורטים מתחת ל-1024, כי Homebridge לא רץ כ-root.
 - **ניסיונות התחברות.** הפלאגין עוקב אחרי יומן ה-SSH של המחשב של Homebridge. 3 סיסמאות שגויות מאותה כתובת תוך 10 דקות מפעילות את החיישן (אפשר לשנות), וגם כל התחברות מוצלחת מכתובת מחוץ לבית. אם מסך ההגדרות אומר שאין הרשאה לקרוא את היומן, מריצים פעם אחת ב-Terminal של Homebridge UI ומפעילים מחדש את Homebridge:
   `sudo usermod -aG systemd-journal,adm homebridge`
+- **התחזות לראוטר.** הפלאגין מדבר עם הראוטר כל כמה שניות, ולכן המחשב יודע תמיד איזה כרטיס רשת עונה בשם הכתובת של הראוטר. הראשון שנראה (וכל נקודת Velop) הוא הראוטר האמיתי. אם כרטיס אחר משתלט, החיישן מופעל עם הכתובת והשם של המכשיר.
+- **שרת DHCP זר.** שתי בדיקות. כל מכשיר שמחובר לראוטר צריך כתובת מהרשת של הראוטר; מכשיר עם כתובת אחרת קיבל אותה ממישהו אחר. וכל 15 דקות הפלאגין מבקש כתובת ובודק מי עונה (שום כתובת לא נתפסת). הבדיקה השנייה צריכה הרשאה לפורט 68; בלעדיה רצה רק הראשונה, ומסך ההגדרות מראה את הפקודה החד-פעמית שמאפשרת אותה.
+- **עדכון לראוטר.** נקרא מהראוטר (מכל נקודה ברשת). החיישן נשאר דלוק עד שהעדכון מותקן. כיבוי העדכון האוטומטי בראוטר מפעיל גם את **שינוי בהגדרות הראוטר**.
+- **כניסה ל Homebridge UI.** הפלאגין קורא ביומן של Homebridge את ההודעות של ה-UI על סיסמה שגויה. 3 תוך 10 דקות, או נעילת משתמש, מפעילים את החיישן. ה-UI לא רושם מאיזו כתובת ניסו.
+- **אתרים מסוכנים.** כל דקה הפלאגין קורא את הבקשות החסומות ב-AdGuard Home או ב-Pi-hole (גרסה 6). נחשבות רק חסימות של רשימות אבטחה: *Browsing security* של AdGuard, או רשימה ששמה כולל malware, phishing, scam, threat וכדומה. חסימת פרסומות לא מפעילה את החיישן. ב-AdGuard Home מפעילים *Browsing security*, ול-Pi-hole מוסיפים רשימת אבטחה (למשל URLhaus או Phishing Army). המכשירים בבית צריכים להשתמש ב-AdGuard Home או ב-Pi-hole כשרת DNS (מגדירים בהגדרות ה-DHCP של הראוטר).
 - **הגדרות הראוטר.** כל 5 דקות (אפשר לשנות) הפלאגין קורא את הגדרות האבטחה של הראוטר ומשווה לקריאה הקודמת. סיסמאות Wi-Fi וסודות אחרים אף פעם לא נשמרים. אם אתה שינית, אפשר להתעלם מההתראה.
 
 כל התראה נשמרת ברשימה בתיבה **התראות אבטחה** עם השעה והפרטים, ונכתבת ביומן של Homebridge כ-`SECURITY ALERT: ...`.

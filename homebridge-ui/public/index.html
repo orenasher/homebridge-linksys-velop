@@ -382,6 +382,40 @@
       rk_upnp: 'UPnP changed', rk_upnpOn: 'UPnP turned on', rk_management: 'router management changed', rk_managementOn: 'remote management turned on',
       rk_dns: 'DNS servers changed', rk_wifi: 'Wi-Fi settings changed', rk_wifiOpen: 'a Wi-Fi network is open (no password)',
       rk_guest: 'guest network changed', rk_wps: 'WPS changed', rk_wpsOn: 'WPS turned on',
+      secSpoof: 'Someone impersonates the router',
+      secSpoofHint: 'Watches which device answers for the router\'s address. If another device takes over, it may be reading all the traffic (a man-in-the-middle attack).',
+      secDhcp: 'Rogue DHCP server',
+      secDhcpHint: 'Another device handing out addresses can send your devices through itself. Checked by asking for an address every 15 minutes, and by spotting devices with an address from outside the router\'s network.',
+      secFirmware: 'Router update available',
+      secFirmwareHint: 'On while an update for the router is waiting to be installed. Router updates close security holes.',
+      secUiLogin: 'Wrong passwords in Homebridge UI',
+      secUiLoginHint: 'Repeated wrong passwords on the Homebridge UI login page, or a user locked out after too many tries.',
+      secDns: 'Dangerous sites (AdGuard Home or Pi-hole)',
+      secDnsHint: 'If your network uses AdGuard Home or Pi-hole, the plugin reads what it blocked and alerts when a device tries to reach a site from a malware, phishing or scam list. That often means a device is infected or someone clicked a bad link.',
+      secDnsType: 'DNS filter',
+      secDnsOff: 'None',
+      secDnsUrl: 'Address',
+      secDnsUser: 'User name (AdGuard Home)',
+      secDnsPassword: 'Password',
+      secDnsLists: 'Only blocks by a security list count: AdGuard Browsing Security, or a list whose name says malware, phishing, scam, threat... Ad lists are ignored.',
+      stSpoof: 'Router address {ip} belongs to {mac}',
+      stSpoofNone: 'Router impersonation cannot be checked on this machine',
+      stDhcpActive: 'DHCP: checked by asking for an address',
+      stDhcpPassive: 'DHCP: checked by device addresses only. For the full check, allow Node.js to use port 68 (run once, then restart Homebridge):',
+      stFirmware: 'Router firmware {v}',
+      stFirmwareUpdate: 'Router firmware {v}: update {u} waiting',
+      stUiOk: 'Homebridge UI logins are watched',
+      stUiNone: 'The Homebridge log cannot be read, so Homebridge UI logins are not watched',
+      stDnsOk: '{t}: connected',
+      stDnsErr: '{t}: {e}',
+      evSpoof: 'Router impersonation: {mac} answers for the router ({ip})',
+      evDhcpServer: 'Rogue DHCP server: {who}',
+      evDhcpAddress: '{who} got an address from outside the router\'s network',
+      evFirmware: 'Router update available: {v}',
+      evUiFail: '{n} wrong passwords in Homebridge UI',
+      evUiLock: 'Homebridge UI locked out "{user}" after too many wrong passwords',
+      evMalware: '{who} tried to reach a dangerous site: {d}',
+      rk_updates: 'automatic update settings changed', rk_updatesOff: 'automatic router updates turned off',
       labelSpeedtest: 'Speed Test',
     },
     he: {
@@ -635,6 +669,40 @@
       rk_upnp: 'הגדרת UPnP השתנתה', rk_upnpOn: 'UPnP הופעל', rk_management: 'הגדרות ניהול הראוטר השתנו', rk_managementOn: 'ניהול מרחוק הופעל',
       rk_dns: 'שרתי ה-DNS השתנו', rk_wifi: 'הגדרות ה-Wi-Fi השתנו', rk_wifiOpen: 'רשת Wi-Fi פתוחה (בלי סיסמה)',
       rk_guest: 'רשת האורחים השתנתה', rk_wps: 'הגדרת WPS השתנתה', rk_wpsOn: 'WPS הופעל',
+      secSpoof: 'מכשיר מתחזה לראוטר',
+      secSpoofHint: 'בודק איזה מכשיר עונה בשם הכתובת של הראוטר. אם מכשיר אחר משתלט עליה, הוא יכול לקרוא את כל התעבורה (מתקפת אדם באמצע).',
+      secDhcp: 'שרת DHCP זר',
+      secDhcpHint: 'מכשיר אחר שמחלק כתובות יכול להעביר דרכו את כל המכשירים שלך. נבדק בבקשת כתובת כל 15 דקות, ובזיהוי מכשירים עם כתובת מחוץ לרשת של הראוטר.',
+      secFirmware: 'עדכון לראוטר',
+      secFirmwareHint: 'דולק כל עוד יש עדכון לראוטר שמחכה להתקנה. עדכוני ראוטר סוגרים פרצות אבטחה.',
+      secUiLogin: 'סיסמאות שגויות ב-Homebridge UI',
+      secUiLoginHint: 'סיסמאות שגויות חוזרות במסך הכניסה של Homebridge UI, או משתמש שננעל אחרי יותר מדי ניסיונות.',
+      secDns: 'אתרים מסוכנים (AdGuard Home או Pi-hole)',
+      secDnsHint: 'אם ברשת שלך יש AdGuard Home או Pi-hole, הפלאגין קורא מה הם חסמו ומתריע כשמכשיר מנסה להגיע לאתר מרשימת נוזקות, פישינג או הונאות. זה סימן נפוץ למכשיר נגוע או ללחיצה על קישור זדוני.',
+      secDnsType: 'מסנן DNS',
+      secDnsOff: 'אין',
+      secDnsUrl: 'כתובת',
+      secDnsUser: 'שם משתמש (AdGuard Home)',
+      secDnsPassword: 'סיסמה',
+      secDnsLists: 'נחשבות רק חסימות של רשימות אבטחה: AdGuard Browsing Security, או רשימה ששמה כולל malware, phishing, scam, threat וכדומה. רשימות פרסומות לא נחשבות.',
+      stSpoof: 'כתובת הראוטר {ip} שייכת ל-{mac}',
+      stSpoofNone: 'אי אפשר לבדוק התחזות לראוטר במחשב הזה',
+      stDhcpActive: 'DHCP: נבדק בבקשת כתובת',
+      stDhcpPassive: 'DHCP: נבדק רק לפי כתובות המכשירים. לבדיקה המלאה צריך לאפשר ל-Node.js להשתמש בפורט 68 (להריץ פעם אחת ולהפעיל מחדש את Homebridge):',
+      stFirmware: 'קושחת הראוטר {v}',
+      stFirmwareUpdate: 'קושחת הראוטר {v}: עדכון {u} מחכה',
+      stUiOk: 'כניסות ל-Homebridge UI במעקב',
+      stUiNone: 'אי אפשר לקרוא את היומן של Homebridge, ולכן אין מעקב אחרי כניסות ל-Homebridge UI',
+      stDnsOk: '{t}: מחובר',
+      stDnsErr: '{t}: {e}',
+      evSpoof: 'התחזות לראוטר: {mac} עונה בשם הראוטר ({ip})',
+      evDhcpServer: 'שרת DHCP זר: {who}',
+      evDhcpAddress: '{who} קיבל כתובת מחוץ לרשת של הראוטר',
+      evFirmware: 'עדכון לראוטר זמין: {v}',
+      evUiFail: '{n} סיסמאות שגויות ב-Homebridge UI',
+      evUiLock: 'Homebridge UI נעל את "{user}" אחרי יותר מדי סיסמאות שגויות',
+      evMalware: '{who} ניסה להגיע לאתר מסוכן: {d}',
+      rk_updates: 'הגדרות העדכון האוטומטי השתנו', rk_updatesOff: 'העדכון האוטומטי של הראוטר כובה',
       labelSpeedtest: 'Speed Test',
     },
   };
@@ -1290,6 +1358,11 @@
     if (e.kind === 'unknown') return t('evUnknown', { who: who(e.name, e.ip) });
     if (e.kind === 'scan') return t('evScan', { who: who(e.name, e.ip), port: e.port });
     if (e.kind === 'login') return e.reason === 'outside' ? t('evLoginOutside', { ip: e.ip, user: e.user || '?' }) : t('evLoginFail', { n: e.count, ip: e.ip, user: e.user || '?' });
+    if (e.kind === 'spoof') return t('evSpoof', { mac: e.name ? `${e.mac} (${e.name})` : e.mac, ip: e.ip });
+    if (e.kind === 'dhcp') return e.mode === 'server' ? t('evDhcpServer', { who: who(e.name, e.server) }) : t('evDhcpAddress', { who: who(e.name, e.ip) });
+    if (e.kind === 'firmware') return t('evFirmware', { v: e.version });
+    if (e.kind === 'uiLogin') return e.reason === 'lockout' ? t('evUiLock', { user: e.user }) : t('evUiFail', { n: e.count });
+    if (e.kind === 'malware') return t('evMalware', { who: who(e.name, e.ip), d: e.domain });
     return t('evRouter', { what: t(`rk_${e.change}`) });
   }
 
@@ -1299,7 +1372,7 @@
     const events = Array.isArray(d.events) ? d.events : [];
     const unknown = Array.isArray(d.unknown) ? d.unknown : [];
     const st = d.status;
-    const ICON = { unknown: '🆕', scan: '🔍', login: '🔑', router: '⚙️' };
+    const ICON = { unknown: '🆕', scan: '🔍', login: '🔑', router: '⚙️', spoof: '🎭', dhcp: '🧭', firmware: '⬆️', uiLogin: '🖥️', malware: '☣️' };
     const row = (e) => {
       const extra = [];
       if (e.guest) extra.push(t('evGuest'));
@@ -1308,6 +1381,8 @@
       if (e.kind === 'unknown' && e.maker) extra.push(e.maker);
       if (e.kind === 'unknown' && Array.isArray(e.macs)) extra.push(e.macs[0]);
       if (e.detail) extra.push(e.detail);
+      if (e.kind === 'malware' && e.list) extra.push(e.list);
+      if (e.kind === 'firmware' && e.current) extra.push(e.current);
       let action = '';
       if (e.kind === 'unknown') action = e.trusted ? `<span class="lv-chip green">✓ ${esc(t('secTrusted'))}</span>`
         : `<button type="button" class="btn btn-sm btn-outline-primary" data-act="sec-trust" data-macs="${esc((e.macs || []).join(','))}">${esc(t('secTrust'))}</button>`;
@@ -1346,6 +1421,20 @@
         else if (st.logins === 'no-permission') lines.push(`<span class="lv-err">🔑 ${esc(t('stLoginsPerm'))}</span><br><code class="lv-ltr">sudo usermod -aG systemd-journal,adm homebridge</code>`);
         else if (st.logins) lines.push(`<span class="lv-err">🔑 ${esc(t('stLoginsNone'))}</span>`);
         if (st.router) lines.push(`⚙️ ${esc(t('stRouter', { n: (st.router.watching || []).length }))}`);
+        if (st.spoof) lines.push(st.spoof.mac ? `🎭 ${esc(t('stSpoof', { ip: st.spoof.ip, mac: st.spoof.mac }))}` : `<span class="lv-err">🎭 ${esc(t('stSpoofNone'))}</span>`);
+        if (st.dhcp) {
+          lines.push(st.dhcp.mode === 'active' ? `🧭 ${esc(t('stDhcpActive'))}`
+            : `🧭 ${esc(t('stDhcpPassive'))}<br><code class="lv-ltr">sudo setcap 'cap_net_bind_service=+ep' ${esc(st.dhcp.node || '$(readlink -f $(which node))')}</code>`);
+        }
+        if (st.firmware && st.firmware.version) {
+          const u = (st.firmware.updates || []).join(', ');
+          lines.push(u ? `<span class="lv-err">⬆️ ${esc(t('stFirmwareUpdate', { v: st.firmware.version, u }))}</span>` : `⬆️ ${esc(t('stFirmware', { v: st.firmware.version }))}`);
+        }
+        if (st.uiLogins) lines.push(st.uiLogins === 'watching' ? `🖥️ ${esc(t('stUiOk'))}` : `<span class="lv-err">🖥️ ${esc(t('stUiNone'))}</span>`);
+        if (st.dns) {
+          const name = st.dns.type === 'pihole' ? 'Pi-hole' : 'AdGuard Home';
+          lines.push(st.dns.ok ? `☣️ ${esc(t('stDnsOk', { t: name }))}` : `<span class="lv-err">☣️ ${esc(t('stDnsErr', { t: name, e: st.dns.error || '' }))}</span>`);
+        }
         status = `<div class="lv-sect">${esc(t('secStatus'))}</div><div class="lv-hint" style="line-height:1.7">${lines.join('<br>')}</div>`;
       }
     }
@@ -1364,6 +1453,26 @@
           ${sw('securityRouter', '⚙️', 'secRouter', 'secRouterHint', cfg.securityRouter !== false)}
           ${cfg.securityRouter === false ? '' : `<label class="lv-label">${esc(t('secEvery'))}</label>
             ${sel('securityRouterMinutes', cfg.securityRouterMinutes || 5, [1, 2, 5, 10, 15, 30, 60].map((n) => [n, t('minutes', { n })]), 'opt-hours')}`}
+          ${sw('securitySpoof', '🎭', 'secSpoof', 'secSpoofHint', cfg.securitySpoof !== false)}
+          ${sw('securityDhcp', '🧭', 'secDhcp', 'secDhcpHint', cfg.securityDhcp !== false)}
+          ${sw('securityFirmware', '⬆️', 'secFirmware', 'secFirmwareHint', cfg.securityFirmware !== false)}
+          ${sw('securityUiLogins', '🖥️', 'secUiLogin', 'secUiLoginHint', cfg.securityUiLogins !== false)}
+          <div class="lv-switchrow" style="cursor:default;display:block">
+            <div class="lv-row"><span style="font-size:1.3rem">☣️</span>
+              <span class="lv-grow"><b>${esc(t('secDns'))}</b><div class="lv-sub" style="white-space:normal">${esc(t('secDnsHint'))}</div></span></div>
+            <label class="lv-label">${esc(t('secDnsType'))}</label>
+            <select class="form-select" data-ch="sec-dns-type">
+              ${[['', t('secDnsOff')], ['adguard', 'AdGuard Home'], ['pihole', 'Pi-hole (v6)']].map(([v, text]) => `<option value="${v}" ${(cfg.securityDnsType || '') === v ? 'selected' : ''}>${esc(text)}</option>`).join('')}
+            </select>
+            ${!cfg.securityDnsType ? '' : `
+              <label class="lv-label">${esc(t('secDnsUrl'))}</label>
+              <input class="form-control lv-ltr" type="text" autocomplete="off" placeholder="${cfg.securityDnsType === 'pihole' ? 'http://192.168.1.2' : 'http://192.168.1.2:3000'}" value="${esc(cfg.securityDnsUrl)}" data-in="sec-text" data-key="securityDnsUrl">
+              ${cfg.securityDnsType === 'adguard' ? `<label class="lv-label">${esc(t('secDnsUser'))}</label>
+                <input class="form-control lv-ltr" type="text" autocomplete="off" value="${esc(cfg.securityDnsUser)}" data-in="sec-text" data-key="securityDnsUser">` : ''}
+              <label class="lv-label">${esc(t('secDnsPassword'))}</label>
+              <input class="form-control lv-ltr" type="password" autocomplete="off" value="${esc(cfg.securityDnsPassword)}" data-in="sec-text" data-key="securityDnsPassword">
+              <p class="lv-hint" style="margin:.4rem 0 0">${esc(t('secDnsLists'))}</p>`}
+          </div>
           <div class="lv-row lv-wrap" style="margin-top:.4rem">
             <div class="lv-grow"><label class="lv-label">${esc(t('secNames'))}</label>
               ${sel('securityLanguage', cfg.securityLanguage === 'he' ? 'he' : 'en', [['en', 'English (Unknown Device, Network Scan...)'], ['he', 'עברית (מכשיר לא מוכר, סריקת רשת...)']])}</div>
@@ -1948,6 +2057,7 @@
     if (kind === 'host' || kind === 'password') { cfg[kind] = el.value; push(); return; }
     if (kind === 'group-name') { if (el.value.trim()) cfg.groupName = el.value; else delete cfg.groupName; push(); return; }
     if (kind === 'label') { cfg.labels = cfg.labels || {}; cfg.labels[el.dataset.key] = el.value; push(); return; }
+    if (kind === 'sec-text') { if (el.value.trim()) cfg[el.dataset.key] = el.value.trim(); else delete cfg[el.dataset.key]; push(); return; }
     if (kind === 'sec-ports') {
       const list = [...new Set(el.value.split(/[\s,;]+/).map(Number).filter((n) => Number.isInteger(n) && n > 1024 && n < 65536))];
       if (list.length) cfg.securityTrapPorts = list; else delete cfg.securityTrapPorts;
@@ -2020,6 +2130,7 @@
       push(); redraw(el);
       return;
     }
+    if (kind === 'sec-dns-type') { if (el.value) cfg.securityDnsType = el.value; else delete cfg.securityDnsType; push(); render(); return; }
     if (kind === 'opt-bool') { cfg[el.dataset.key] = el.checked; push(); render(); return; }
     if (kind === 'opt') { cfg[el.dataset.key] = el.value; push(); return; }
     if (kind === 'opt-hours') { cfg[el.dataset.key] = Number(el.value) || 0; push(); return; }
