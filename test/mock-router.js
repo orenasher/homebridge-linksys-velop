@@ -154,6 +154,14 @@ class MockRouter {
       case 'healthcheck/GetHealthCheckResults':
         if (this.noSpeedTest) return { result: '_ErrorUnknownAction' };
         return { result: 'OK', output: { healthCheckResults: this.speed.slice(-(request.lastNumberOfResults || 1)) } };
+      case 'firewall/GetDMZSettings':
+        return { result: 'OK', output: JSON.parse(JSON.stringify(s.dmz || { isDMZEnabled: false })) };
+      case 'upnp/GetUPnPSettings':
+        return { result: 'OK', output: { isUPnPEnabled: !!s.upnp, canUsersConfigure: true, canUsersDisableWANAccess: false } };
+      case 'firewall/GetSinglePortForwardingRules':
+        return { result: 'OK', output: { rules: JSON.parse(JSON.stringify(s.forwards || [])) } };
+      case 'wirelessap/GetRadioInfo':
+        return { result: 'OK', output: { radios: (s.radios || [{ radioID: 'RADIO_5GHz', settings: { isEnabled: true, ssid: 'Home', security: 'WPA2/WPA3-Mixed-Personal', broadcastSSID: true, channel: 36, wpaPersonalSettings: { passphrase: 'hunter22' } } }]) } };
       case 'core/Reboot':
         this.rebooted++;
         return { result: 'OK', output: {} };

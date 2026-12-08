@@ -7,6 +7,7 @@
 //   node cli.js <router-ip> resume <MAC> [22:00 06:00]
 //   node cli.js <router-ip> device <MAC, IP or part of a name> ...   (everything the router knows about a device)
 //   node cli.js <router-ip> speedtest   (run the router's speed test)
+//   node cli.js <router-ip> security    (the router security settings the plugin watches; passwords are left out)
 // The admin password is asked for (or taken from LINKSYS_PASSWORD) and never printed.
 
 const readline = require('readline');
@@ -24,8 +25,8 @@ function askHidden(question) {
 
 async function main() {
   const [host, command = 'status', macArg, start, end] = process.argv.slice(2);
-  if (!host || !['status', 'pause', 'resume', 'device', 'speedtest'].includes(command)) {
-    console.log('Usage:\n  node cli.js <router-ip> status\n  node cli.js <router-ip> pause <MAC>\n  node cli.js <router-ip> resume <MAC> [22:00 06:00]\n  node cli.js <router-ip> device <MAC, IP or name> ...\n  node cli.js <router-ip> speedtest');
+  if (!host || !['status', 'pause', 'resume', 'device', 'speedtest', 'security'].includes(command)) {
+    console.log('Usage:\n  node cli.js <router-ip> status\n  node cli.js <router-ip> pause <MAC>\n  node cli.js <router-ip> resume <MAC> [22:00 06:00]\n  node cli.js <router-ip> device <MAC, IP or name> ...\n  node cli.js <router-ip> speedtest\n  node cli.js <router-ip> security');
     process.exit(1);
   }
   const password = process.env.LINKSYS_PASSWORD || await askHidden('Router admin password: ');
@@ -37,6 +38,17 @@ async function main() {
     const { result } = await runSpeedTest(client);
     if (!result.ok) throw new Error(`The speed test did not finish (${result.exitCode})`);
     console.log(`Download ${result.down} Mbps, upload ${result.up} Mbps${result.latency != null ? `, latency ${result.latency} ms` : ''}.`);
+    return;
+  }
+
+  if (command === 'security') {
+    const { readRouterSecurity, ROUTER_CHECKS } = require('./lib/security');
+    const known = {};
+    const reading = await readRouterSecurity(client, known);
+    for (const check of ROUTER_CHECKS) {
+      if (!known[check.key]) { console.log(`${check.key}: not available on this router`); continue; }
+      console.log(`${check.key} (${known[check.key]}):\n${JSON.stringify(reading[check.key], null, 2)}`);
+    }
     return;
   }
 

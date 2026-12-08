@@ -134,6 +134,121 @@
           "type": "string"
         }
       },
+      "securityAlerts": {
+        "title": "Security alerts (a Security tile with one sensor per kind of alert)",
+        "type": "boolean",
+        "default": false
+      },
+      "securityUnknownDevices": {
+        "title": "Alert: unknown device joined the network",
+        "type": "boolean",
+        "default": true
+      },
+      "securityGuests": {
+        "title": "Unknown-device alerts also for the guest network",
+        "type": "boolean",
+        "default": true
+      },
+      "securityTraps": {
+        "title": "Alert: network scan (decoy ports on the Homebridge machine)",
+        "type": "boolean",
+        "default": true
+      },
+      "securityTrapPorts": {
+        "title": "Decoy ports",
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 1025,
+          "maximum": 65535
+        },
+        "default": [
+          2323,
+          3389,
+          5900
+        ]
+      },
+      "securityLogins": {
+        "title": "Alert: failed SSH logins to the Homebridge machine, or a login from outside the home",
+        "type": "boolean",
+        "default": true
+      },
+      "securityLoginThreshold": {
+        "title": "Wrong SSH passwords within 10 minutes before an alert",
+        "type": "integer",
+        "default": 3,
+        "minimum": 1,
+        "maximum": 50
+      },
+      "securityAuthLog": {
+        "title": "SSH log file",
+        "type": "string",
+        "placeholder": "/var/log/auth.log",
+        "description": "Used when it can be read; otherwise the system journal."
+      },
+      "securityRouter": {
+        "title": "Alert: router security settings changed (port forwarding, DMZ, UPnP, firewall, remote management, DNS, Wi-Fi, WPS)",
+        "type": "boolean",
+        "default": true
+      },
+      "securityRouterMinutes": {
+        "title": "Check the router settings every (minutes)",
+        "type": "integer",
+        "default": 5,
+        "minimum": 1,
+        "maximum": 1440
+      },
+      "securitySensorType": {
+        "title": "Security sensor type",
+        "type": "string",
+        "default": "motion",
+        "oneOf": [
+          {
+            "title": "Motion sensor",
+            "enum": [
+              "motion"
+            ]
+          },
+          {
+            "title": "Contact sensor (open = alert)",
+            "enum": [
+              "contact"
+            ]
+          },
+          {
+            "title": "Occupancy sensor",
+            "enum": [
+              "occupancy"
+            ]
+          }
+        ]
+      },
+      "securityHoldSeconds": {
+        "title": "Seconds a security sensor stays set off",
+        "type": "integer",
+        "default": 60,
+        "minimum": 5,
+        "maximum": 3600
+      },
+      "securityLanguage": {
+        "title": "Security sensor names",
+        "type": "string",
+        "default": "en",
+        "oneOf": [
+          {
+            "title": "English (Unknown Device, Network Scan, Login Attempt, Router Settings Changed)",
+            "enum": [
+              "en"
+            ]
+          },
+          {
+            "title": "עברית (מכשיר לא מוכר, סריקת רשת, ניסיון התחברות, שינוי בהגדרות הראוטר)",
+            "enum": [
+              "he"
+            ]
+          }
+        ]
+      },
       "pauseSwitchMode": {
         "title": "Pause switch direction",
         "type": "string",

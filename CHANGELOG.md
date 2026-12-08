@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.11.0
+
+**What's new**
+
+- 🛡️ **Security alerts.** A new **Security** tile in Apple Home with a separate sensor for each kind of alert:
+  - **Unknown Device** – a device the plugin has never seen joins your network (optionally also the guest network).
+  - **Network Scan** – something on your network knocks on decoy ports on the Homebridge machine (2323, 3389, 5900), the first thing an intruder or infected device does.
+  - **Login Attempt** – repeated wrong SSH passwords to the Homebridge machine, or an SSH login from outside the home.
+  - **Router Settings Changed** – port forwarding, DMZ, UPnP, firewall, remote management, DNS servers, Wi-Fi security, guest network or WPS changed on the router.
+- Sensor names in English or Hebrew. Motion, contact or occupancy sensors.
+- New **Security alerts** box on the settings screen: every alert with time and details, **I know this device** and **Ignore this address** buttons (no restart needed), and what is being watched right now.
+- `node cli.js <router-ip> security` shows the router security settings that are watched. Passwords are never read into the log or saved.
+- Off until you turn it on. Nothing else changes, and existing tiles and automations are not touched.
+
+**מה חדש**
+
+- 🛡️ **התראות אבטחה.** אריח **אבטחה** חדש ב-Apple Home עם חיישן נפרד לכל סוג התראה:
+  - **מכשיר לא מוכר** – מכשיר שהפלאגין לא ראה אף פעם מתחבר לרשת (אפשר גם לרשת האורחים).
+  - **סריקת רשת** – מכשיר ברשת מנסה פורטים מלכודת במחשב של Homebridge (2323, 3389, 5900), הדבר הראשון שפורץ או מכשיר נגוע עושה.
+  - **ניסיון התחברות** – סיסמאות SSH שגויות חוזרות למחשב של Homebridge, או התחברות SSH מחוץ לבית.
+  - **שינוי בהגדרות הראוטר** – הפניית פורטים, DMZ, UPnP, חומת אש, ניהול מרחוק, שרתי DNS, אבטחת Wi-Fi, רשת אורחים או WPS השתנו בראוטר.
+- שמות החיישנים בעברית או באנגלית. חיישני תנועה, מגע או נוכחות.
+- תיבה חדשה **התראות אבטחה** במסך ההגדרות: כל ההתראות עם שעה ופרטים, כפתורים **אני מכיר את המכשיר** ו**התעלם מהכתובת הזו** (בלי הפעלה מחדש), ומה נמצא במעקב עכשיו.
+- `node cli.js <router-ip> security` מראה את הגדרות האבטחה של הראוטר שבמעקב. סיסמאות אף פעם לא נקראות ליומן ולא נשמרות.
+- כבוי עד שמפעילים. שום דבר אחר לא משתנה, והאריחים והאוטומציות הקיימים לא נוגעים.
+
 ## 1.10.1
 
 - ✅ **Node.js 26 support** – the plugin is now marked compatible with Node 26 in Homebridge UI. No code changes.

@@ -298,7 +298,65 @@ function internetLog() {
   }
 }
 
-const handlers = { '/speedtest': speedTest, '/internet': internetLog, '/devices': listDevices, '/rename': renameDevice, '/fixed-ip': setFixedAddresses, '/forget': forgetDevices };
+function storageDir() {
+  const path = require('path');
+  const os = require('os');
+  return process.env.HOMEBRIDGE_STORAGE_PATH || path.join(os.homedir(), '.homebridge');
+}
+
+/** What the settings screen approved: devices to trust, addresses to ignore, alerts to clear. The plugin reads it. */
+function readTrust() {
+  const fs = require('fs');
+  const path = require('path');
+  try {
+    const data = JSON.parse(fs.readFileSync(path.join(storageDir(), 'linksys-velop-trust.json'), 'utf8'));
+    return { trust: Array.isArray(data.trust) ? data.trust : [], ignoreIps: Array.isArray(data.ignoreIps) ? data.ignoreIps : [], clearBefore: Number(data.clearBefore) || 0 };
+  } catch (e) {
+    return { trust: [], ignoreIps: [], clearBefore: 0 };
+  }
+}
+
+/** The security alerts the plugin logged, newest first, with the devices still waiting for a decision. */
+function securityLog() {
+  const fs = require('fs');
+  const path = require('path');
+  const trust = readTrust();
+  const trusted = new Set(trust.trust.map(normMac).filter(Boolean));
+  const ignored = new Set(trust.ignoreIps);
+  let sec = {};
+  try {
+    const data = JSON.parse(fs.readFileSync(path.join(storageDir(), 'linksys-velop.json'), 'utf8'));
+    sec = data.security && typeof data.security === 'object' ? data.security : {};
+  } catch (e) { /* not started yet */ }
+  const isTrusted = (macs) => (Array.isArray(macs) ? macs : []).some((m) => trusted.has(normMac(m)) || (Array.isArray(sec.trusted) && sec.trusted.includes(normMac(m))));
+  const events = (Array.isArray(sec.events) ? sec.events : [])
+    .filter((e) => e && Number.isFinite(e.time) && e.time > trust.clearBefore)
+    .map((e) => ({ ...e, trusted: e.kind === 'unknown' ? isTrusted(e.macs) : undefined, ignored: e.kind === 'scan' ? ignored.has(e.ip) || (sec.ignoreIps || []).includes(e.ip) : undefined }))
+    .reverse();
+  const unknown = Object.entries(sec.unknown && typeof sec.unknown === 'object' ? sec.unknown : {})
+    .map(([mac, u]) => ({ mac, macs: u.macs || [mac], name: u.name || '', ip: u.ip || '', first: u.first, last: u.last, guest: !!u.guest, maker: u.maker || '' }))
+    .filter((u) => !isTrusted(u.macs));
+  return {
+    events, unknown, status: sec.status || null, trusted: Array.isArray(sec.trusted) ? sec.trusted.length : 0,
+    ignoreIps: [...new Set([...(sec.ignoreIps || []), ...trust.ignoreIps])], now: Date.now(),
+  };
+}
+
+/** body: { trust: [MAC], ignoreIps: [IP], clear: true } */
+function securityTrust(body) {
+  const fs = require('fs');
+  const path = require('path');
+  const current = readTrust();
+  const trust = [...new Set([...current.trust, ...(Array.isArray(body.trust) ? body.trust : [])].map(normMac).filter(Boolean))];
+  const ips = (Array.isArray(body.ignoreIps) ? body.ignoreIps : []).map((x) => String(x || '').trim()).filter((x) => /^[0-9a-fA-F:.]{3,45}$/.test(x));
+  const next = { trust, ignoreIps: [...new Set([...current.ignoreIps, ...ips])], clearBefore: body.clear ? Date.now() : current.clearBefore };
+  const file = path.join(storageDir(), 'linksys-velop-trust.json');
+  fs.writeFileSync(`${file}.tmp`, JSON.stringify(next, null, 2));
+  fs.renameSync(`${file}.tmp`, file);
+  return securityLog();
+}
+
+const handlers = { '/speedtest': speedTest, '/internet': internetLog, '/devices': listDevices, '/rename': renameDevice, '/fixed-ip': setFixedAddresses, '/forget': forgetDevices, '/security': securityLog, '/security-trust': securityTrust };
 
 function start() {
   if (!process.send) {
@@ -322,4 +380,4 @@ function start() {
 
 if (require.main === module) start();
 
-module.exports = { speedTest, internetLog, listDevices, renameDevice, setFixedAddresses, forgetDevices, reservationLabel, usableAddress };
+module.exports = { securityLog, securityTrust, speedTest, internetLog, listDevices, renameDevice, setFixedAddresses, forgetDevices, reservationLabel, usableAddress };

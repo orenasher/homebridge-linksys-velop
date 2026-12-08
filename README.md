@@ -30,7 +30,7 @@ For every device you choose:
 | **Schedule** switch | On = the device follows its pause schedule, for example "pauses at 22:00". Off = no schedule. A device can have several schedules, each with its own switch. |
 | **Connected** sensor | Shows whether the device is connected to the network right now. |
 
-Optionally, a **Restart Router** switch, an **Internet** sensor and a **Speed Test**.
+Optionally, a **Restart Router** switch, an **Internet** sensor, a **Speed Test** and **Security alerts**.
 
 ## Internet sensor
 
@@ -66,6 +66,62 @@ the Linksys app.
 - The test runs every 12 hours by default. It can run every 3, 6 or 24 hours, or only
   when asked.
 - From the command line: `node cli.js <router-ip> speedtest`.
+
+## Security alerts
+
+A **Security** tile in Apple Home with a separate sensor for each kind of alert, so you
+can tell them apart, give each its own notification and build an automation on each one
+(a WhatsApp message, a HomePod announcement, turning on the lights).
+
+| Sensor | Goes off when |
+| --- | --- |
+| **Unknown Device** | A device the plugin has never seen connects to your network (Wi-Fi or cable, and optionally the guest network). |
+| **Network Scan** | Something on your network knocks on a decoy port on the Homebridge machine. Nothing in a normal home uses these ports, so this is a device looking for a way in: an intruder on your Wi-Fi or an infected device. |
+| **Login Attempt** | Someone types wrong passwords over SSH to the Homebridge machine again and again, or logs in over SSH from outside the home. |
+| **Router Settings Changed** | A security setting on the router changes: port forwarding (a port opened to the internet), DMZ, UPnP, firewall, remote management, DNS servers, Wi-Fi security, the guest network or WPS. |
+
+The sensor names can be in English or in Hebrew (מכשיר לא מוכר, סריקת רשת, ניסיון התחברות,
+שינוי בהגדרות הראוטר). They are motion sensors by default (contact or occupancy can be chosen)
+and stay set off for 60 seconds.
+
+### Setting it up, step by step
+
+1. Open the plugin settings and the **Security alerts** box.
+2. Turn on **Security alerts in Apple Home**. All four alerts are on; turn off any you don't want.
+3. Choose the language of the sensor names.
+4. Tap **Save** and restart Homebridge.
+5. In the Home app, open each sensor's settings and turn on **Notifications**. Then add automations if you like.
+
+### How each alert works
+
+- **Unknown device.** The first time it runs, every device the router already knows is
+  trusted. From then on, a new device that connects sets off the sensor (once per device,
+  and again after 12 hours if it is still unknown). Devices in Apple Home are always trusted.
+  In the **Security alerts** box tap **I know this device** (or **Trust all of them**) and it
+  stops alerting, within a minute and without a restart.
+  Phones that change their Wi-Fi address on their own (*Private Wi-Fi Address* set to
+  *Rotating* on iPhone) can show up as new: set it to *Fixed* for your home network.
+- **Network scan.** The plugin listens on ports 2323, 3389 and 5900 (changeable). Any
+  connection to them is an alert with the address and the name of the device that tried.
+  If one of your own apps scans the network on purpose (Fing, for example), tap
+  **Ignore this address**. Ports below 1024 cannot be used, because Homebridge does not run as root.
+- **Login attempts.** The plugin follows the SSH log of the Homebridge machine
+  (`/var/log/auth.log`, or the system journal). 3 wrong passwords from one address within
+  10 minutes set off the sensor (changeable), as does any successful login from an address
+  outside the home. If the settings screen says there is no permission to read the log, run
+  this once in the Homebridge UI terminal and restart Homebridge:
+  `sudo usermod -aG systemd-journal,adm homebridge`
+- **Router settings.** Every 5 minutes (changeable) the plugin reads the router's security
+  settings and compares them with the last reading. Wi-Fi passwords and other secrets are never
+  read into the log or saved. If you made the change yourself, ignore the alert.
+  `node cli.js <router-ip> security` shows exactly what is watched on your router.
+
+Every alert is kept in a list in the **Security alerts** box, with the time and the details,
+and is written to the Homebridge log as `SECURITY ALERT: ...`.
+
+What this does not do: it cannot see attacks that the router blocks on its own, and it does
+not replace the basics: a strong router admin password, a WPA2/WPA3 Wi-Fi password, router
+firmware updates, and UPnP and remote management turned off when you don't need them.
 
 ## Choosing devices
 
@@ -317,10 +373,12 @@ The package includes a small command-line tool:
 node cli.js 192.168.1.1 status
 node cli.js 192.168.1.1 pause AA:BB:CC:DD:EE:01
 node cli.js 192.168.1.1 resume AA:BB:CC:DD:EE:01 22:00 06:00
+node cli.js 192.168.1.1 security
 ```
 
 It asks for the admin password without showing it. `resume` without times removes
-every restriction from the device.
+every restriction from the device. `security` prints the router security settings the
+security alerts watch (passwords left out).
 
 ## Development
 
@@ -333,7 +391,7 @@ The tests run the plugin against a mock router and need nothing but Node.js.
 ## מדריך בעברית
 
 הפלאגין מביא את בקרת ההורים של Linksys Velop ל-Apple Home: השהיית אינטרנט למכשיר,
-תזמונים, חיישן שמראה אם המכשיר מחובר, ומתג להפעלה מחדש של הראוטר.
+תזמונים, חיישן שמראה אם המכשיר מחובר, מתג להפעלה מחדש של הראוטר, והתראות אבטחה.
 **נבדק על Linksys Velop MX4200 בלבד.**
 
 ### התקנה, שלב אחר שלב
@@ -404,6 +462,41 @@ The tests run the plugin against a mock router and need nothing but Node.js.
 4. לוחצים **שמור** ומפעילים מחדש את Homebridge.
 
 ב-Apple Home יופיעו מתג **Speed Test** שמריץ בדיקה, וחיישנים **Download** ו-**Upload**. ל-Apple Home אין חיישן מהירות, לכן אלה חיישני אור: המספר שמופיע כ-lux הוא המהירות ב-Mbps.
+
+### התראות אבטחה
+
+אריח **אבטחה** ב-Apple Home עם חיישן נפרד לכל סוג התראה, כך שאפשר להבדיל ביניהן,
+לקבל התראה נפרדת על כל אחת ולבנות לכל אחת אוטומציה משלה (הודעת וואטסאפ, הכרזה ב-HomePod, הדלקת אורות).
+
+| חיישן | מתי הוא מופעל |
+| --- | --- |
+| **מכשיר לא מוכר** | מכשיר שהפלאגין לא ראה אף פעם מתחבר לרשת (Wi-Fi או כבל, ואם רוצים גם רשת האורחים). |
+| **סריקת רשת** | מכשיר ברשת מנסה פורט מלכודת במחשב של Homebridge. אף מכשיר בבית רגיל לא משתמש בפורטים האלה, אז זה מכשיר שמחפש דרך פנימה: פורץ שנכנס ל-Wi-Fi או מכשיר נגוע. |
+| **ניסיון התחברות** | מישהו מקליד שוב ושוב סיסמה שגויה ב-SSH למחשב של Homebridge, או מתחבר ב-SSH מחוץ לבית. |
+| **שינוי בהגדרות הראוטר** | הגדרת אבטחה בראוטר השתנתה: הפניית פורטים (פורט שנפתח לאינטרנט), DMZ, UPnP, חומת אש, ניהול מרחוק, שרתי DNS, אבטחת ה-Wi-Fi, רשת האורחים או WPS. |
+
+שמות החיישנים יכולים להיות בעברית או באנגלית (Unknown Device, Network Scan, Login Attempt,
+Router Settings Changed). ברירת המחדל: חיישני תנועה (אפשר לבחור מגע או נוכחות), שנשארים מופעלים 60 שניות.
+
+**הפעלה, שלב אחר שלב:**
+
+1. פותחים את הגדרות הפלאגין, ואת התיבה **התראות אבטחה**.
+2. מפעילים **התראות אבטחה ב-Apple Home**. כל ארבע ההתראות דלוקות; מכבים את מה שלא רוצים.
+3. בוחרים את שפת שמות החיישנים.
+4. לוחצים **שמור** ומפעילים מחדש את Homebridge.
+5. באפליקציית הבית, בהגדרות של כל חיישן, מפעילים **התראות**. אחר כך אפשר להוסיף אוטומציות.
+
+**איך כל התראה עובדת:**
+
+- **מכשיר לא מוכר.** בפעם הראשונה כל המכשירים שהראוטר כבר מכיר מסומנים כמוכרים. מאז, כל מכשיר חדש שמתחבר מפעיל את החיישן (פעם אחת לכל מכשיר, ושוב אחרי 12 שעות אם הוא עדיין לא מוכר). מכשירים שב-Apple Home תמיד מוכרים. בתיבה **התראות אבטחה** לוחצים **אני מכיר את המכשיר** (או **סמן את כולם כמוכרים**) וההתראה נפסקת תוך דקה, בלי הפעלה מחדש. טלפון שמחליף כתובת Wi-Fi בעצמו (באייפון: *כתובת Wi-Fi פרטית* במצב *מתחלפת*) יכול להיראות כחדש; כדאי לקבוע אותה ל-*קבועה* ברשת של הבית.
+- **סריקת רשת.** הפלאגין מאזין לפורטים 2323, 3389 ו-5900 (אפשר לשנות). כל ניסיון להתחבר אליהם הוא התראה, עם הכתובת והשם של המכשיר שניסה. אם אפליקציה שלך סורקת את הרשת בכוונה (למשל Fing), לוחצים **התעלם מהכתובת הזו**. אי אפשר להשתמש בפורטים מתחת ל-1024, כי Homebridge לא רץ כ-root.
+- **ניסיונות התחברות.** הפלאגין עוקב אחרי יומן ה-SSH של המחשב של Homebridge. 3 סיסמאות שגויות מאותה כתובת תוך 10 דקות מפעילות את החיישן (אפשר לשנות), וגם כל התחברות מוצלחת מכתובת מחוץ לבית. אם מסך ההגדרות אומר שאין הרשאה לקרוא את היומן, מריצים פעם אחת ב-Terminal של Homebridge UI ומפעילים מחדש את Homebridge:
+  `sudo usermod -aG systemd-journal,adm homebridge`
+- **הגדרות הראוטר.** כל 5 דקות (אפשר לשנות) הפלאגין קורא את הגדרות האבטחה של הראוטר ומשווה לקריאה הקודמת. סיסמאות Wi-Fi וסודות אחרים אף פעם לא נשמרים. אם אתה שינית, אפשר להתעלם מההתראה.
+
+כל התראה נשמרת ברשימה בתיבה **התראות אבטחה** עם השעה והפרטים, ונכתבת ביומן של Homebridge כ-`SECURITY ALERT: ...`.
+
+מה זה לא עושה: הפלאגין לא רואה התקפות שהראוטר חוסם בעצמו, וזה לא מחליף את הבסיס: סיסמת ניהול חזקה לראוטר, סיסמת Wi-Fi עם WPA2/WPA3, עדכוני קושחה לראוטר, וכיבוי UPnP וניהול מרחוק כשלא צריך אותם.
 
 ### ניקוי
 

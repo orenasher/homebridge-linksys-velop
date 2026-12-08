@@ -329,6 +329,59 @@
       speedEveryN: 'Every {n} hours',
       speedEvery24: 'Once a day',
       speedManual: 'Only when I ask',
+      secTitle: 'Security alerts',
+      secOn: 'Security alerts in Apple Home',
+      secOnHint: 'A "Security" tile with a separate sensor for each kind of alert. Turn on notifications for these sensors in the Home app, or use them in automations (a WhatsApp message, a HomePod announcement, lights).',
+      secUnknown: 'Unknown device joined the network',
+      secUnknownHint: 'The first time, every device the router already knows is trusted. After that, any new device that connects sets off the sensor. Devices in Apple Home are always trusted.',
+      secGuests: 'Also for devices on the guest network',
+      secScan: 'Network scan (decoy ports)',
+      secScanHint: 'The plugin opens a few ports on the Homebridge machine that nothing in your home uses. A device that knocks on them is scanning your network for a way in, which is the first thing an intruder or infected device does.',
+      secPorts: 'Decoy ports (above 1024, separated by commas)',
+      secLogin: 'Login attempts to the Homebridge machine',
+      secLoginHint: 'Repeated wrong passwords over SSH, or a successful SSH login from outside the home.',
+      secThreshold: 'Alert after this many wrong passwords in 10 minutes',
+      secRouter: 'Router security settings changed',
+      secRouterHint: 'Port forwarding, DMZ, UPnP, firewall, remote management, DNS servers, Wi-Fi security, guest network and WPS. If you made the change yourself, you can ignore the alert.',
+      secEvery: 'Check the router every',
+      secNames: 'Sensor names in Apple Home',
+      secType: 'Sensor type',
+      secHold: 'How long a sensor stays set off',
+      seconds: '{n} seconds',
+      secLog: 'Alerts',
+      secNone: 'No alerts so far.',
+      secOffNote: 'Turn on security alerts, tap Save and restart Homebridge.',
+      secClear: 'Clear the list',
+      secClearSure: 'Tap again to clear',
+      secTrust: 'I know this device',
+      secTrusted: 'trusted',
+      secIgnore: 'Ignore this address',
+      secIgnored: 'ignored',
+      secWaiting: 'Unknown devices',
+      secTrustAll: 'Trust all of them',
+      secStatus: 'Watching now',
+      stTrusted: '{n} trusted devices',
+      stPorts: 'Decoy ports listening: {p}',
+      stPortFailed: 'Port {p} could not be opened ({c}). Choose another one.',
+      stLoginsOk: 'SSH logins are watched',
+      stLoginsPerm: 'No permission to read the SSH log. Run this once on the Homebridge machine (Terminal in Homebridge UI) and restart Homebridge:',
+      stLoginsNone: 'The SSH log of this machine cannot be read, so logins are not watched.',
+      stRouter: 'Router settings: {n} groups watched',
+      stNotStarted: 'Not running yet. Tap Save and restart Homebridge.',
+      secSaveNote: 'Settings here take effect after Save and a Homebridge restart. "I know this device" and "Ignore" take effect within a minute, no restart needed.',
+      evUnknown: 'Unknown device: {who}',
+      evGuest: 'guest network',
+      evRandom: 'private address',
+      evScan: '{who} knocked on decoy port {port}',
+      evFromInternet: 'from the internet',
+      evLoginFail: '{n} wrong SSH passwords from {ip} (user {user})',
+      evLoginOutside: 'SSH login from outside the home: {ip} (user {user})',
+      evRouter: 'Router: {what}',
+      rk_ports: 'port forwarding changed', rk_portsAdded: 'a port was opened to the internet', rk_dmz: 'DMZ changed',
+      rk_dmzOn: 'DMZ turned on (a device is fully exposed)', rk_firewall: 'firewall settings changed', rk_firewallLowered: 'a firewall protection was turned off',
+      rk_upnp: 'UPnP changed', rk_upnpOn: 'UPnP turned on', rk_management: 'router management changed', rk_managementOn: 'remote management turned on',
+      rk_dns: 'DNS servers changed', rk_wifi: 'Wi-Fi settings changed', rk_wifiOpen: 'a Wi-Fi network is open (no password)',
+      rk_guest: 'guest network changed', rk_wps: 'WPS changed', rk_wpsOn: 'WPS turned on',
       labelSpeedtest: 'Speed Test',
     },
     he: {
@@ -529,6 +582,59 @@
       speedEveryN: 'כל {n} שעות',
       speedEvery24: 'פעם ביום',
       speedManual: 'רק כשאני מבקש',
+      secTitle: 'התראות אבטחה',
+      secOn: 'התראות אבטחה ב-Apple Home',
+      secOnHint: 'אריח "אבטחה" עם חיישן נפרד לכל סוג התראה. הפעל התראות לחיישנים באפליקציית הבית, או השתמש בהם באוטומציות (הודעת וואטסאפ, הכרזה ב-HomePod, אורות).',
+      secUnknown: 'מכשיר לא מוכר התחבר לרשת',
+      secUnknownHint: 'בפעם הראשונה כל המכשירים שהראוטר כבר מכיר מסומנים כמוכרים. מאז, כל מכשיר חדש שמתחבר מפעיל את החיישן. מכשירים שב-Apple Home תמיד מוכרים.',
+      secGuests: 'גם למכשירים ברשת האורחים',
+      secScan: 'סריקת רשת (פורטים מלכודת)',
+      secScanHint: 'הפלאגין פותח במחשב של Homebridge כמה פורטים שאף מכשיר בבית לא משתמש בהם. מכשיר שמנסה אותם סורק את הרשת כדי למצוא דרך פנימה, וזה הדבר הראשון שפורץ או מכשיר נגוע עושה.',
+      secPorts: 'פורטים מלכודת (מעל 1024, מופרדים בפסיקים)',
+      secLogin: 'ניסיונות התחברות למחשב של Homebridge',
+      secLoginHint: 'סיסמאות שגויות חוזרות ב-SSH, או התחברות מוצלחת ב-SSH מחוץ לבית.',
+      secThreshold: 'התראה אחרי כמה סיסמאות שגויות ב-10 דקות',
+      secRouter: 'שינוי בהגדרות האבטחה של הראוטר',
+      secRouterHint: 'הפניית פורטים, DMZ, UPnP, חומת אש, ניהול מרחוק, שרתי DNS, אבטחת Wi-Fi, רשת אורחים ו-WPS. אם אתה שינית, אפשר להתעלם מההתראה.',
+      secEvery: 'בדיקת הראוטר כל',
+      secNames: 'שמות החיישנים ב-Apple Home',
+      secType: 'סוג החיישן',
+      secHold: 'כמה זמן החיישן נשאר מופעל',
+      seconds: '{n} שניות',
+      secLog: 'התראות',
+      secNone: 'אין התראות עד עכשיו.',
+      secOffNote: 'הפעל התראות אבטחה, לחץ שמור והפעל מחדש את Homebridge.',
+      secClear: 'נקה את הרשימה',
+      secClearSure: 'לחץ שוב לניקוי',
+      secTrust: 'אני מכיר את המכשיר',
+      secTrusted: 'מוכר',
+      secIgnore: 'התעלם מהכתובת הזו',
+      secIgnored: 'מתעלם',
+      secWaiting: 'מכשירים לא מוכרים',
+      secTrustAll: 'סמן את כולם כמוכרים',
+      secStatus: 'במעקב עכשיו',
+      stTrusted: '{n} מכשירים מוכרים',
+      stPorts: 'פורטים מלכודת מאזינים: {p}',
+      stPortFailed: 'לא ניתן לפתוח את פורט {p} ({c}). בחר פורט אחר.',
+      stLoginsOk: 'התחברויות SSH במעקב',
+      stLoginsPerm: 'אין הרשאה לקרוא את יומן ה-SSH. הרץ פעם אחת במחשב של Homebridge (Terminal ב-Homebridge UI) והפעל מחדש את Homebridge:',
+      stLoginsNone: 'אי אפשר לקרוא את יומן ה-SSH במחשב הזה, ולכן אין מעקב אחרי התחברויות.',
+      stRouter: 'הגדרות ראוטר: {n} קבוצות במעקב',
+      stNotStarted: 'עוד לא פועל. לחץ שמור והפעל מחדש את Homebridge.',
+      secSaveNote: 'ההגדרות כאן נכנסות לתוקף אחרי שמירה והפעלה מחדש של Homebridge. "אני מכיר את המכשיר" ו"התעלם" נכנסים לתוקף תוך דקה, בלי הפעלה מחדש.',
+      evUnknown: 'מכשיר לא מוכר: {who}',
+      evGuest: 'רשת אורחים',
+      evRandom: 'כתובת פרטית',
+      evScan: '{who} ניסה את פורט המלכודת {port}',
+      evFromInternet: 'מהאינטרנט',
+      evLoginFail: '{n} סיסמאות SSH שגויות מ-{ip} (משתמש {user})',
+      evLoginOutside: 'התחברות SSH מחוץ לבית: {ip} (משתמש {user})',
+      evRouter: 'ראוטר: {what}',
+      rk_ports: 'הפניית הפורטים השתנתה', rk_portsAdded: 'נפתח פורט לאינטרנט', rk_dmz: 'הגדרת DMZ השתנתה',
+      rk_dmzOn: 'DMZ הופעל (מכשיר חשוף לגמרי)', rk_firewall: 'הגדרות חומת האש השתנו', rk_firewallLowered: 'הגנה בחומת האש כובתה',
+      rk_upnp: 'הגדרת UPnP השתנתה', rk_upnpOn: 'UPnP הופעל', rk_management: 'הגדרות ניהול הראוטר השתנו', rk_managementOn: 'ניהול מרחוק הופעל',
+      rk_dns: 'שרתי ה-DNS השתנו', rk_wifi: 'הגדרות ה-Wi-Fi השתנו', rk_wifiOpen: 'רשת Wi-Fi פתוחה (בלי סיסמה)',
+      rk_guest: 'רשת האורחים השתנתה', rk_wps: 'הגדרת WPS השתנתה', rk_wpsOn: 'WPS הופעל',
       labelSpeedtest: 'Speed Test',
     },
   };
@@ -603,6 +709,8 @@
   // The internet outage log, read from the plugin's storage file when the box is opened.
   const speed = { loaded: false, busy: false, running: false, supported: true, history: [], error: '' };
   const internet = { loaded: false, busy: false, outages: [], now: 0, error: '' };
+  // Security alerts, read from the plugin's storage file when the box is opened.
+  const security = { loaded: false, busy: false, data: null, error: '', clearSure: false };
   // The fixed-address box is for finding old addresses, so it starts with only the unconnected ones.
   const fixedBox = { confirm: false, busy: false, note: '', error: '', all: false };
   // Cleaning up old devices: which ones are ticked (null = the default choice), and where the removal stands.
@@ -1161,6 +1269,136 @@
       </div>`;
   }
 
+  // ------------------------------------------------------------------ security
+
+  async function loadSecurity(path, body) {
+    if (security.busy) return;
+    security.busy = true;
+    try {
+      security.data = await hb.request(path || '/security', body || {});
+      security.error = '';
+    } catch (e) {
+      security.error = errText(e);
+    }
+    security.loaded = true;
+    security.busy = false;
+    render();
+  }
+
+  function securityText(e) {
+    const who = (name, ip) => [name || t('unnamed'), ip].filter(Boolean).join(' · ');
+    if (e.kind === 'unknown') return t('evUnknown', { who: who(e.name, e.ip) });
+    if (e.kind === 'scan') return t('evScan', { who: who(e.name, e.ip), port: e.port });
+    if (e.kind === 'login') return e.reason === 'outside' ? t('evLoginOutside', { ip: e.ip, user: e.user || '?' }) : t('evLoginFail', { n: e.count, ip: e.ip, user: e.user || '?' });
+    return t('evRouter', { what: t(`rk_${e.change}`) });
+  }
+
+  function renderSecurity() {
+    const on = cfg.securityAlerts === true;
+    const d = security.data || {};
+    const events = Array.isArray(d.events) ? d.events : [];
+    const unknown = Array.isArray(d.unknown) ? d.unknown : [];
+    const st = d.status;
+    const ICON = { unknown: '🆕', scan: '🔍', login: '🔑', router: '⚙️' };
+    const row = (e) => {
+      const extra = [];
+      if (e.guest) extra.push(t('evGuest'));
+      if (e.random) extra.push(t('evRandom'));
+      if (e.outside) extra.push(t('evFromInternet'));
+      if (e.kind === 'unknown' && e.maker) extra.push(e.maker);
+      if (e.kind === 'unknown' && Array.isArray(e.macs)) extra.push(e.macs[0]);
+      if (e.detail) extra.push(e.detail);
+      let action = '';
+      if (e.kind === 'unknown') action = e.trusted ? `<span class="lv-chip green">✓ ${esc(t('secTrusted'))}</span>`
+        : `<button type="button" class="btn btn-sm btn-outline-primary" data-act="sec-trust" data-macs="${esc((e.macs || []).join(','))}">${esc(t('secTrust'))}</button>`;
+      if (e.kind === 'scan' && e.ip) action = e.ignored ? `<span class="lv-chip">${esc(t('secIgnored'))}</span>`
+        : `<button type="button" class="btn btn-sm btn-outline-secondary" data-act="sec-ignore" data-ip="${esc(e.ip)}">${esc(t('secIgnore'))}</button>`;
+      return `
+      <div class="lv-edit">
+        <span style="font-size:1.1rem">${ICON[e.kind] || '⚠️'}</span>
+        <span class="lv-grow">
+          <div class="lv-name" style="white-space:normal">${esc(securityText(e))}</div>
+          <div class="lv-sub" style="white-space:normal">${esc(day(e.time))}, ${ltr(hhmm(e.time))}${extra.length ? ` · ${extra.map((x) => esc(x)).join(' · ')}` : ''}</div>
+        </span>
+        ${action}
+      </div>`;
+    };
+    const sw = (key, icon, title, hint, value) => `
+        <label class="lv-switchrow">
+          <span style="font-size:1.3rem">${icon}</span>
+          <span class="lv-grow"><b>${esc(t(title))}</b>${hint ? `<div class="lv-sub" style="white-space:normal">${esc(t(hint))}</div>` : ''}</span>
+          ${toggle(value, `data-ch="opt-bool" data-key="${key}"`)}
+        </label>`;
+    const sel = (key, value, options, kind) => `<select class="form-select" data-ch="${kind || 'opt'}" data-key="${key}">${options.map(([v, text]) => `<option value="${v}" ${String(v) === String(value) ? 'selected' : ''}>${esc(text)}</option>`).join('')}</select>`;
+    const ports = Array.isArray(cfg.securityTrapPorts) && cfg.securityTrapPorts.length ? cfg.securityTrapPorts : [2323, 3389, 5900];
+
+    let status = '';
+    if (on && security.loaded) {
+      if (!st) status = `<p class="lv-hint">${esc(t('stNotStarted'))}</p>`;
+      else {
+        const lines = [];
+        if (cfg.securityUnknownDevices !== false) lines.push(`🆕 ${esc(t('stTrusted', { n: d.trusted || 0 }))}`);
+        if (st.traps) {
+          if (st.traps.listening && st.traps.listening.length) lines.push(`🔍 ${esc(t('stPorts', { p: st.traps.listening.join(', ') }))}`);
+          for (const f of st.traps.failed || []) lines.push(`<span class="lv-err">⚠️ ${esc(t('stPortFailed', { p: f.port, c: f.code }))}</span>`);
+        }
+        if (st.logins === 'auth.log' || st.logins === 'journal') lines.push(`🔑 ${esc(t('stLoginsOk'))}`);
+        else if (st.logins === 'no-permission') lines.push(`<span class="lv-err">🔑 ${esc(t('stLoginsPerm'))}</span><br><code class="lv-ltr">sudo usermod -aG systemd-journal,adm homebridge</code>`);
+        else if (st.logins) lines.push(`<span class="lv-err">🔑 ${esc(t('stLoginsNone'))}</span>`);
+        if (st.router) lines.push(`⚙️ ${esc(t('stRouter', { n: (st.router.watching || []).length }))}`);
+        status = `<div class="lv-sect">${esc(t('secStatus'))}</div><div class="lv-hint" style="line-height:1.7">${lines.join('<br>')}</div>`;
+      }
+    }
+
+    const body = !view.security ? '' : `<div class="lv-body">
+        ${sw('securityAlerts', '🛡️', 'secOn', 'secOnHint', on)}
+        ${!on ? '' : `
+          ${sw('securityUnknownDevices', '🆕', 'secUnknown', 'secUnknownHint', cfg.securityUnknownDevices !== false)}
+          ${cfg.securityUnknownDevices === false ? '' : `<div style="margin:.5rem .2rem 0">${check('lv-sec-guests', t('secGuests'), cfg.securityGuests !== false, 'data-ch="opt-bool" data-key="securityGuests"')}</div>`}
+          ${sw('securityTraps', '🔍', 'secScan', 'secScanHint', cfg.securityTraps !== false)}
+          ${cfg.securityTraps === false ? '' : `<label class="lv-label">${esc(t('secPorts'))}</label>
+            <input class="form-control lv-ltr" type="text" inputmode="numeric" value="${esc(ports.join(', '))}" data-in="sec-ports">`}
+          ${sw('securityLogins', '🔑', 'secLogin', 'secLoginHint', cfg.securityLogins !== false)}
+          ${cfg.securityLogins === false ? '' : `<label class="lv-label">${esc(t('secThreshold'))}</label>
+            ${sel('securityLoginThreshold', cfg.securityLoginThreshold || 3, [1, 2, 3, 5, 10].map((n) => [n, String(n)]), 'opt-hours')}`}
+          ${sw('securityRouter', '⚙️', 'secRouter', 'secRouterHint', cfg.securityRouter !== false)}
+          ${cfg.securityRouter === false ? '' : `<label class="lv-label">${esc(t('secEvery'))}</label>
+            ${sel('securityRouterMinutes', cfg.securityRouterMinutes || 5, [1, 2, 5, 10, 15, 30, 60].map((n) => [n, t('minutes', { n })]), 'opt-hours')}`}
+          <div class="lv-row lv-wrap" style="margin-top:.4rem">
+            <div class="lv-grow"><label class="lv-label">${esc(t('secNames'))}</label>
+              ${sel('securityLanguage', cfg.securityLanguage === 'he' ? 'he' : 'en', [['en', 'English (Unknown Device, Network Scan...)'], ['he', 'עברית (מכשיר לא מוכר, סריקת רשת...)']])}</div>
+          </div>
+          <div class="lv-row lv-wrap">
+            <div class="lv-grow"><label class="lv-label">${esc(t('secType'))}</label>
+              ${sel('securitySensorType', cfg.securitySensorType || 'motion', [['motion', t('motion')], ['contact', t('contact')], ['occupancy', t('occupancy')]])}</div>
+            <div class="lv-grow"><label class="lv-label">${esc(t('secHold'))}</label>
+              ${sel('securityHoldSeconds', cfg.securityHoldSeconds || 60, [10, 30, 60, 120, 300, 600].map((n) => [n, n < 120 ? t('seconds', { n }) : t('minutes', { n: n / 60 })]), 'opt-hours')}</div>
+          </div>
+          <p class="lv-hint" style="margin-top:.6rem">${esc(t('secSaveNote'))}</p>
+          ${status}
+          ${unknown.length ? `<div class="lv-sect">${esc(t('secWaiting'))} (${unknown.length})</div>
+            <button type="button" class="btn btn-sm btn-outline-primary" data-act="sec-trust-all">${esc(t('secTrustAll'))}</button>` : ''}
+          <div class="lv-sect">${esc(t('secLog'))}</div>
+          ${security.error ? `<div class="lv-err">${esc(security.error)}</div>` : ''}
+          ${!security.loaded ? `<p class="lv-hint">${esc(t('loading'))}</p>`
+            : events.length ? `<div class="lv-scroll" id="lv-security-list">${events.slice(0, 150).map(row).join('')}</div>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-act="sec-clear">${esc(t(security.clearSure ? 'secClearSure' : 'secClear'))}</button>`
+              : `<p class="lv-hint">${esc(t('secNone'))}</p>`}`}
+        ${on ? '' : `<p class="lv-hint" style="margin-top:.6rem">${esc(t('secOffNote'))}</p>`}
+      </div>`;
+    const recent = events.filter((e) => e.time > Date.now() - 864e5).length;
+    const tag = !on ? '' : unknown.length ? `<span class="lv-chip red">${unknown.length} 🆕</span>` : recent ? `<span class="lv-chip amber">${recent}</span>` : security.loaded ? '<span class="lv-chip green">✓</span>' : '';
+    return `
+      <div class="lv-box ${view.security ? 'lv-open' : ''}" id="lv-security">
+        <button type="button" class="lv-head" data-act="sec-open">
+          <span style="font-size:1.2rem">🛡️</span>
+          <span class="lv-grow lv-name">${esc(t('secTitle'))}</span>
+          ${tag}
+          ${chevron}
+        </button>${body}
+      </div>`;
+  }
+
   // ------------------------------------------------------------------ speed test
 
   const login = () => ({ host: cfg.host, port: cfg.port, username: cfg.username, password: cfg.password });
@@ -1473,6 +1711,7 @@
 
       ${renderNetwork(taken)}
       <div style="margin-top:1.8rem">
+        ${renderSecurity()}
         ${renderInternet()}
         ${renderSpeed()}
         ${renderFixed()}
@@ -1635,6 +1874,16 @@
     }
     if (act === 'speed-open') { view.speed = !view.speed; render(); if (view.speed && !speed.loaded) loadSpeed(false); return; }
     if (act === 'speed-run') { loadSpeed(true); return; }
+    if (act === 'sec-open') { view.security = !view.security; security.clearSure = false; render(); if (view.security) loadSecurity(); return; }
+    if (act === 'sec-trust') { loadSecurity('/security-trust', { trust: String(el.dataset.macs || '').split(',').filter(Boolean) }); return; }
+    if (act === 'sec-trust-all') { loadSecurity('/security-trust', { trust: ((security.data && security.data.unknown) || []).flatMap((u) => u.macs || [u.mac]) }); return; }
+    if (act === 'sec-ignore') { loadSecurity('/security-trust', { ignoreIps: [el.dataset.ip] }); return; }
+    if (act === 'sec-clear') {
+      if (!security.clearSure) { security.clearSure = true; render(); return; } // first tap only asks
+      security.clearSure = false;
+      loadSecurity('/security-trust', { clear: true });
+      return;
+    }
     if (act === 'internet-open') { view.internet = !view.internet; render(); if (view.internet) loadInternet(); return; }
     if (act === 'fixed-open') { view.fixed = !view.fixed; Object.assign(fixedBox, { confirm: false, note: '', error: '' }); render(); return; }
     if (act === 'fixed-all') { fixedBox.all = !fixedBox.all; render(); return; }
@@ -1699,6 +1948,12 @@
     if (kind === 'host' || kind === 'password') { cfg[kind] = el.value; push(); return; }
     if (kind === 'group-name') { if (el.value.trim()) cfg.groupName = el.value; else delete cfg.groupName; push(); return; }
     if (kind === 'label') { cfg.labels = cfg.labels || {}; cfg.labels[el.dataset.key] = el.value; push(); return; }
+    if (kind === 'sec-ports') {
+      const list = [...new Set(el.value.split(/[\s,;]+/).map(Number).filter((n) => Number.isInteger(n) && n > 1024 && n < 65536))];
+      if (list.length) cfg.securityTrapPorts = list; else delete cfg.securityTrapPorts;
+      push();
+      return;
+    }
     if (kind === 'opt-num') { const n = parseInt(el.value, 10); if (Number.isFinite(n)) cfg[el.dataset.key] = n; else delete cfg[el.dataset.key]; push(); return; }
     const item = current[Number(el.dataset.i)];
     if (!item) return;
@@ -1802,6 +2057,7 @@
       if (bg && !/rgba\(.*,\s*0\)$|transparent/.test(bg)) root.style.setProperty('--lv-bg', bg);
     } catch (e) { /* no ring */ }
     render();
+    if (cfg.securityAlerts === true) loadSecurity();
     if (cfg.host && cfg.password) connect();
   })();
 })();
