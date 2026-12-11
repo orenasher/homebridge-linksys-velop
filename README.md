@@ -151,7 +151,7 @@ firmware updates, and UPnP and remote management turned off when you don't need 
 
 The settings screen in the Homebridge UI reads the list of devices from the router.
 
-**Devices on your network** shows every device the router knows, each with an icon,
+**Devices on your network**, at the bottom of the screen, opens with a tap on its arrow and shows every device the router knows, each with an icon,
 its name, and how it is connected right now: IP address, Wi-Fi band or cable, and the
 Velop node it is connected to. Filters at the top show all devices, only the connected
 ones, only the ones that are not connected, or only the ones in Apple Home. The search
@@ -429,6 +429,7 @@ The tests run the plugin against a mock router and need nothing but Node.js.
 
 ### רשימת המכשירים
 
+- הרשימה נמצאת בתחתית מסך ההגדרות וסגורה כברירת מחדל. לוחצים על החץ ב-**המכשירים ברשת שלך** כדי לפתוח אותה.
 - כל מכשיר מופיע עם אייקון, שם, ונקודה ירוקה כשהוא מחובר.
 - מתחת לשם: כתובת ה-IP, סוג החיבור (Wi-Fi עם התדר, או כבל), והנקודה שאליה הוא מחובר.
 - בראש הרשימה יש סינון: **הכול**, **מחוברים**, **לא מחוברים**, **🏠 בבית** (המכשירים שב-Apple Home).

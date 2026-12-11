@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.12.1
+
+**What's new**
+
+- New order of the settings screen: router login first, then all the settings boxes (Security alerts, Internet, Internet speed, Fixed IP addresses, Clean up, More options), then Parental controls, and the device list at the bottom.
+- The device list is closed by default: tap the arrow on **Devices on your network** to open it. The header shows how many devices are connected.
+
+**מה חדש**
+
+- סדר חדש למסך ההגדרות: קודם הכניסה לראוטר, אחריה כל תיבות ההגדרות (התראות אבטחה, אינטרנט, מהירות אינטרנט, כתובות IP קבועות, ניקוי, אפשרויות נוספות), אחריהן בקרת הורים, ורשימת המכשירים בתחתית.
+- רשימת המכשירים סגורה כברירת מחדל: לוחצים על החץ ב-**המכשירים ברשת שלך** כדי לפתוח אותה. בכותרת רואים כמה מכשירים מחוברים.
+
 ## 1.12.0
 
 **What's new**

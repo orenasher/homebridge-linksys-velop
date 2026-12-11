@@ -773,7 +773,7 @@
   let busy = false;
   let current = []; // the parental-controls list as last rendered
   // open: the parental card that is open; dev: the network device that is open; picker: where the emoji picker is open
-  const view = { open: null, dev: null, picker: null, filter: 'all', search: '', limit: PAGE, options: false, clean: false, fixed: false, internet: false };
+  const view = { open: null, dev: null, picker: null, filter: 'all', search: '', limit: PAGE, options: false, clean: false, fixed: false, internet: false, net: false };
   // The internet outage log, read from the plugin's storage file when the box is opened.
   const speed = { loaded: false, busy: false, running: false, supported: true, history: [], error: '' };
   const internet = { loaded: false, busy: false, outages: [], now: 0, error: '' };
@@ -1221,9 +1221,18 @@
       rows += renderDevice(d, taken);
     });
     const seg = (key, label) => `<button type="button" class="${!query && view.filter === key ? 'on' : ''}" data-act="filter" data-f="${key}">${esc(t(label))}<span class="n">${counts[key]}</span></button>`;
+    const head = `
+        <button type="button" class="lv-head" data-act="net-open">
+          <span style="font-size:1.2rem">📶</span>
+          <span class="lv-grow lv-name">${esc(t('network'))}</span>
+          <span class="lv-tag"><span class="lv-ok">●</span> ${esc(t('chipOnline', { n: counts.online }))}</span>
+          ${chevron}
+        </button>`;
+    if (!view.net) return `<div class="lv-box" id="lv-network" style="margin-top:1.8rem">${head}</div>`;
     return `
-      <h5>${esc(t('network'))}</h5>
-      <p class="lv-hint">${esc(t('networkHint'))}</p>
+      <div class="lv-box lv-open" id="lv-network" style="margin-top:1.8rem">${head}
+      <div class="lv-body">
+      <p class="lv-hint" style="margin-top:.7rem">${esc(t('networkHint'))}</p>
       <input class="form-control" type="search" placeholder="🔍 ${esc(t('search'))}" value="${esc(view.search)}" data-in="search">
       <div id="lv-net-wrap">
       <div class="lv-seg">${seg('all', 'fAll')}${seg('online', 'fOnline')}${seg('offline', 'fOffline')}${seg('home', 'fHome')}</div>
@@ -1232,6 +1241,8 @@
         ${shown.length ? rows : `<p class="lv-hint" style="margin:.8rem 0">${esc(t('nothing'))}</p>`}
       </div>
       ${list.length > shown.length ? `<button type="button" class="btn btn-sm btn-secondary" style="margin-top:.6rem" data-act="more">${esc(t('more', { n: Math.min(PAGE, list.length - shown.length) }))}</button>` : ''}
+      </div>
+      </div>
       </div>`;
   }
 
@@ -1327,7 +1338,7 @@
       </div>`;
     const tag = !internet.loaded ? '' : down ? `<span class="lv-chip red">⛔</span>` : week.length ? `<span class="lv-tag">${week.length}</span>` : '';
     return `
-      <div class="lv-box ${view.internet ? 'lv-open' : ''}" id="lv-internet" style="margin-top:1.4rem">
+      <div class="lv-box ${view.internet ? 'lv-open' : ''}" id="lv-internet">
         <button type="button" class="lv-head" data-act="internet-open">
           <span style="font-size:1.2rem">🌐</span>
           <span class="lv-grow lv-name">${esc(t('internetTitle'))}</span>
@@ -1814,12 +1825,7 @@
         ${error ? `<div class="lv-err">${esc(error)}</div>` : status}
       </div>
 
-      <h5>🛡️ ${esc(t('parental'))}</h5>
-      <p class="lv-hint">${esc(t(current.length ? 'parentalHint' : 'none'))}</p>
-      <div id="lv-chosen">${current.map(renderChosen).join('')}</div>
-
-      ${renderNetwork(taken)}
-      <div style="margin-top:1.8rem">
+      <div style="margin-top:1rem">
         ${renderSecurity()}
         ${renderInternet()}
         ${renderSpeed()}
@@ -1827,6 +1833,12 @@
         ${renderClean(taken)}
         ${renderOptions()}
       </div>
+
+      <h5>🛡️ ${esc(t('parental'))}</h5>
+      <p class="lv-hint">${esc(t(current.length ? 'parentalHint' : 'none'))}</p>
+      <div id="lv-chosen">${current.map(renderChosen).join('')}</div>
+
+      ${renderNetwork(taken)}
       <p class="lv-hint" style="margin-top:1rem">${esc(t('saveNote'))}</p>`;
   }
 
@@ -2015,6 +2027,7 @@
       runClean();
       return;
     }
+    if (act === 'net-open') { view.net = !view.net; render(); return; }
     if (act === 'more') { view.limit += PAGE; render(); return; }
     if (act === 'options') { view.options = !view.options; render(); return; }
     if (!item) return;
