@@ -98,6 +98,11 @@
         "default": false,
         "description": "Restarting the main node takes the whole network down for a few minutes."
       },
+      "connectionHistory": {
+        "title": "Keep a connection history for every device (charts on the settings screen)",
+        "type": "boolean",
+        "default": true
+      },
       "speedTest": {
         "title": "Add a speed test (a switch that runs it, Download and Upload sensors in Mbps)",
         "type": "boolean",

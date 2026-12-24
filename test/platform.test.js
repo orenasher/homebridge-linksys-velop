@@ -538,3 +538,19 @@ test('speed test: shows the last result at start, and copes with a router withou
   await sleep(700);
   assert.equal(second.acc('Speed Test').getServiceById(Service.Switch, 'speedtest-run').getCharacteristic(Characteristic.On).value, false);
 });
+
+test('connection history: every poll records which devices are connected, and it is saved on shutdown', async (t) => {
+  const { platform, dir } = await boot(t, {});
+  await until(() => platform.history && Object.keys(platform.history.data.devices).length > 0, 3000);
+  const ids = Object.keys(platform.history.data.devices);
+  assert.ok(ids.length >= 1);
+  assert.equal(platform.history.data.devices[ids[0]].spans[0][1], null, 'still connected');
+  platform.stop();
+  const saved = JSON.parse(fs.readFileSync(path.join(dir, 'linksys-velop-history.json'), 'utf8'));
+  assert.deepEqual(Object.keys(saved.devices).sort(), ids.sort());
+});
+
+test('connection history can be switched off', async (t) => {
+  const { platform } = await boot(t, { connectionHistory: false });
+  assert.equal(platform.history, null);
+});

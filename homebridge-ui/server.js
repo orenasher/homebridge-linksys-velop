@@ -281,6 +281,40 @@ async function speedTest(body) {
   }
 }
 
+/**
+ * Connection history from linksys-velop-history.json. Without an id: when each device was
+ * last connected. With an id: that device's connected times over the last month.
+ */
+function connectionHistory(body) {
+  const fs = require('fs');
+  const path = require('path');
+  const os = require('os');
+  const dir = process.env.HOMEBRIDGE_STORAGE_PATH || path.join(os.homedir(), '.homebridge');
+  const now = Date.now();
+  let data;
+  try {
+    data = JSON.parse(fs.readFileSync(path.join(dir, 'linksys-velop-history.json'), 'utf8'));
+  } catch (e) {
+    return { now, available: false, cover: [], summary: {} };
+  }
+  const devices = (data && typeof data.devices === 'object' && data.devices) || {};
+  // The plugin writes every few minutes: anything still open counts up to its last reading.
+  const seen = Number(data.lastSeen) || now;
+  const live = now - seen < 15 * 60 * 1000;
+  const fix = (spans) => (Array.isArray(spans) ? spans : [])
+    .filter((x) => Array.isArray(x) && Number.isFinite(x[0]))
+    .map(([a, b]) => [a, Number.isFinite(b) ? b : (live ? null : seen)]);
+  const summary = {};
+  for (const [id, rec] of Object.entries(devices)) {
+    const spans = fix(rec.spans);
+    const last = spans[spans.length - 1];
+    if (last) summary[id] = { on: last[1] === null, lastOn: last[1] === null ? now : last[1], since: last[0] };
+  }
+  const out = { now, available: true, cover: fix(data.cover), summary };
+  if (body && body.id) out.spans = devices[body.id] ? fix(devices[body.id].spans) : [];
+  return out;
+}
+
 /** The internet outages the plugin logged (in the Homebridge storage folder), newest first. */
 function internetLog() {
   const fs = require('fs');
@@ -356,7 +390,7 @@ function securityTrust(body) {
   return securityLog();
 }
 
-const handlers = { '/speedtest': speedTest, '/internet': internetLog, '/devices': listDevices, '/rename': renameDevice, '/fixed-ip': setFixedAddresses, '/forget': forgetDevices, '/security': securityLog, '/security-trust': securityTrust };
+const handlers = { '/history': connectionHistory, '/speedtest': speedTest, '/internet': internetLog, '/devices': listDevices, '/rename': renameDevice, '/fixed-ip': setFixedAddresses, '/forget': forgetDevices, '/security': securityLog, '/security-trust': securityTrust };
 
 function start() {
   if (!process.send) {
@@ -380,4 +414,4 @@ function start() {
 
 if (require.main === module) start();
 
-module.exports = { securityLog, securityTrust, speedTest, internetLog, listDevices, renameDevice, setFixedAddresses, forgetDevices, reservationLabel, usableAddress };
+module.exports = { connectionHistory, securityLog, securityTrust, speedTest, internetLog, listDevices, renameDevice, setFixedAddresses, forgetDevices, reservationLabel, usableAddress };

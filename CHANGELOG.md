@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.13.0
+
+**What's new**
+
+- 📊 **Connection history for every device.** Open a device in **Devices on your network** to see a 24-hour bar of when it was connected, and a 7- or 30-day chart of connected hours per day with the daily average. Tap a day or use the arrows to go back up to a month.
+- Devices that are not connected now show when they were last seen, right in the list.
+- The history starts when you install this version and is kept for 31 days. It can be turned off in **More options**. (The router does not report how much data each device uses, so the charts show connected time.)
+
+**מה חדש**
+
+- 📊 **היסטוריית חיבור לכל מכשיר.** פותחים מכשיר ב-**המכשירים ברשת שלך** ורואים פס של 24 שעות שמראה מתי הוא היה מחובר, וגרף של 7 או 30 ימים עם שעות החיבור בכל יום וממוצע יומי. לחיצה על יום או על החצים חוזרת עד חודש אחורה.
+- ליד מכשיר לא מחובר כתוב עכשיו ברשימה מתי הוא נראה לאחרונה.
+- ההיסטוריה נאספת מהרגע שמתקינים את הגרסה הזו ונשמרת 31 יום. אפשר לכבות אותה ב-**אפשרויות נוספות**. (הראוטר לא מדווח כמה נתונים כל מכשיר צורך, לכן הגרפים מראים זמן חיבור.)
+
 ## 1.12.4
 
 **What's new**

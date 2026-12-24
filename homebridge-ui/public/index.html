@@ -112,6 +112,27 @@
   .lv .lv-legend { display: flex; gap: 0.9rem; font-size: 0.72rem; opacity: 0.7; margin-top: 0.35rem; }
   .lv .lv-legend i { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 0.15rem; margin-inline-end: 0.3rem; vertical-align: -0.05rem; background: rgba(47, 179, 68, 0.3); }
   .lv .lv-legend i.b { background: var(--lv-red); }
+
+  /* connection history */
+  .lv .lv-tl { position: relative; height: 1.1rem; border-radius: 0.4rem; overflow: hidden; margin-top: 0.5rem;
+    background: repeating-linear-gradient(45deg, var(--lv-soft) 0 4px, transparent 4px 8px); }
+  .lv .lv-tl i { position: absolute; top: 0; bottom: 0; display: block; }
+  .lv .lv-tl i.c { background: rgba(128, 128, 128, 0.35); }
+  .lv .lv-tl i.on { background: var(--lv-green); }
+  .lv .lv-tl i.now { width: 2px; background: var(--lv-blue); }
+  .lv .lv-days-chart { display: flex; align-items: stretch; gap: 3px; height: 6rem; margin-top: 0.6rem; }
+  .lv .lv-days-chart .col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+  .lv .lv-days-chart .bar { flex: 1 1 auto; display: flex; flex-direction: column-reverse; border-radius: 0.3rem; overflow: hidden;
+    background: repeating-linear-gradient(45deg, var(--lv-soft) 0 3px, transparent 3px 6px); }
+  .lv .lv-days-chart .bar i { display: block; }
+  .lv .lv-days-chart .bar i.on { background: var(--lv-green); }
+  .lv .lv-days-chart .bar i.c { background: rgba(128, 128, 128, 0.35); }
+  .lv .lv-days-chart .col.sel .bar { outline: 2px solid var(--lv-blue); outline-offset: 1px; }
+  .lv .lv-days-chart .col span { display: block; flex: 0 0 0.9rem; height: 0.9rem; font-size: 0.62rem; opacity: 0.6; text-align: center; line-height: 0.9rem; white-space: nowrap; overflow: visible; }
+  .lv .lv-days-chart button { all: unset; cursor: pointer; display: contents; }
+  .lv .lv-legend i.c { background: rgba(128, 128, 128, 0.35); }
+  .lv .lv-legend i.on { background: var(--lv-green); }
+  .lv .lv-legend i.nd { background: repeating-linear-gradient(45deg, rgba(128,128,128,.45) 0 2px, transparent 2px 4px); }
   .lv .lv-chart { padding: 0.65rem; border-radius: 0.8rem; background: var(--lv-soft); }
   .lv details.lv-adv { margin-top: 1rem; }
   .lv details.lv-adv summary { font-size: 0.85rem; opacity: 0.75; cursor: pointer; }
@@ -340,6 +361,27 @@
       durM: '{n} min',
       durH: '{h} h {m} min',
       labelInternet: 'Internet',
+      histTitle: 'Connected time',
+      histToday: 'Today',
+      histYesterday: 'Yesterday',
+      histOn: 'Connected {d}',
+      histOff: 'Not connected {d}',
+      histNoData: 'No data {d}',
+      histLegendOn: 'Connected',
+      histLegendOff: 'Not connected',
+      histLegendNone: 'No data (Homebridge was off)',
+      histAvg: 'Average over {n} days: connected {d} a day.',
+      histRange7: '7 days',
+      histRange30: '30 days',
+      histNone: 'No history yet. It builds up from now on, while Homebridge runs.',
+      histLoading: 'Loading the history...',
+      histOff2: 'Connection history is off in More options.',
+      histSince: 'connected since {time}',
+      histLastSeen: 'last seen {when}',
+      agoMin: '{n} min ago',
+      agoHour: '{n} h ago',
+      agoDay: '{n} days ago',
+      histSetting: 'Keep a connection history for every device (charts in each device\'s details)',
       speedTitle: 'Internet speed',
       speedRun: 'Run a speed test',
       speedRunning: 'Testing... this takes about a minute.',
@@ -627,6 +669,27 @@
       durM: '{n} דק׳',
       durH: '{h} שע׳ {m} דק׳',
       labelInternet: 'Internet',
+      histTitle: 'זמן חיבור',
+      histToday: 'היום',
+      histYesterday: 'אתמול',
+      histOn: 'מחובר {d}',
+      histOff: 'לא מחובר {d}',
+      histNoData: 'אין נתונים {d}',
+      histLegendOn: 'מחובר',
+      histLegendOff: 'לא מחובר',
+      histLegendNone: 'אין נתונים (Homebridge היה כבוי)',
+      histAvg: 'ממוצע ב-{n} ימים: מחובר {d} ביום.',
+      histRange7: '7 ימים',
+      histRange30: '30 ימים',
+      histNone: 'עוד אין היסטוריה. היא נאספת מעכשיו, כל עוד Homebridge פועל.',
+      histLoading: 'טוען את ההיסטוריה...',
+      histOff2: 'היסטוריית החיבורים כבויה ב"אפשרויות נוספות".',
+      histSince: 'מחובר מאז {time}',
+      histLastSeen: 'נראה לאחרונה {when}',
+      agoMin: 'לפני {n} דק׳',
+      agoHour: 'לפני {n} שע׳',
+      agoDay: 'לפני {n} ימים',
+      histSetting: 'שמור היסטוריית חיבור לכל מכשיר (גרפים בפרטים של כל מכשיר)',
       speedTitle: 'מהירות אינטרנט',
       speedRun: 'בדוק מהירות עכשיו',
       speedRunning: 'בודק... זה לוקח בערך דקה.',
@@ -804,6 +867,8 @@
   // open: the parental card that is open; dev: the network device that is open; picker: where the emoji picker is open
   const view = { open: null, dev: null, picker: null, filter: 'all', search: '', limit: PAGE, options: false, clean: false, fixed: false, internet: false, net: false };
   // The internet outage log, read from the plugin's storage file when the box is opened.
+  // Connection history: when each device was last connected, and the full history of the open one.
+  const hist = { summary: {}, cover: [], spans: {}, loading: null, available: false, now: 0 };
   const speed = { loaded: false, busy: false, running: false, supported: true, history: [], error: '' };
   const internet = { loaded: false, busy: false, outages: [], now: 0, error: '' };
   // Security alerts, read from the plugin's storage file when the box is opened.
@@ -1164,11 +1229,115 @@
     return [kind, d.guest ? t('guest') : ''].filter(Boolean).join(' · ');
   }
 
+
+  // ------------------------------------------------------------------ connection history
+
+  const HOUR = 3600 * 1000;
+  const midnight = (ms) => { const d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime(); };
+  const dayStart = (offset) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - offset); return d.getTime(); };
+  function within(spans, from, to, now) {
+    let total = 0;
+    for (const [a, b] of spans || []) total += Math.max(0, Math.min(b === null ? now : b, to) - Math.max(a, from));
+    return total;
+  }
+  function ago(ms) {
+    const m = Math.max(1, Math.round(ms / 60000));
+    if (m < 60) return t('agoMin', { n: m });
+    if (m < 48 * 60) return t('agoHour', { n: Math.round(m / 60) });
+    return t('agoDay', { n: Math.round(m / 1440) });
+  }
+
+  async function loadHistory(id) {
+    if (cfg.connectionHistory === false) return;
+    try {
+      const result = await hb.request('/history', id ? { id } : {});
+      hist.available = !!result.available;
+      hist.summary = result.summary || {};
+      hist.cover = result.cover || [];
+      hist.now = result.now || Date.now();
+      if (id) hist.spans[id] = result.spans || [];
+    } catch (e) { /* the charts just stay empty */ }
+  }
+
+  /** The line under a device's name: since when it is connected, or when it was last seen. */
+  function historyNote(d) {
+    const s = d.id && hist.summary[d.id];
+    if (!s) return '';
+    if (d.online && s.on) return '';
+    if (!d.online && s.lastOn) return t('histLastSeen', { when: ago(Date.now() - s.lastOn) });
+    return '';
+  }
+
+  function renderHistory(d) {
+    if (cfg.connectionHistory === false) return `<div class="lv-sect">📊 ${esc(t('histTitle'))}</div><p class="lv-hint">${esc(t('histOff2'))}</p>`;
+    const spans = d.id ? hist.spans[d.id] : null;
+    const head = `<div class="lv-sect">📊 ${esc(t('histTitle'))}</div>`;
+    if (!spans) return `${head}<p class="lv-hint">${esc(t('histLoading'))}</p>`;
+    if (!spans.length && !hist.cover.length) return `${head}<p class="lv-hint">${esc(t('histNone'))}</p>`;
+    const now = Date.now();
+    const range = view.histRange === 30 ? 30 : 7;
+    const off = Math.min(range - 1, Math.max(0, view.histDay || 0));
+    const from = dayStart(off);
+    const to = dayStart(off - 1);
+    const end = Math.min(to, now);
+    const span = to - from;
+    const pct = (x) => `${(Math.max(0, Math.min(to, x) - from) / span * 100).toFixed(3)}%`;
+    const piece = (list, cls) => (list || []).filter(([a, b]) => (b === null ? now : b) > from && a < to)
+      .map(([a, b]) => { const e = Math.min(b === null ? now : b, end); return `<i class="${cls}" style="left:${pct(a)};width:calc(${pct(e)} - ${pct(a)})"></i>`; }).join('');
+    const on = within(spans, from, end, now);
+    const covered = within(hist.cover, from, end, now);
+    const none = Math.max(0, end - from - covered);
+    const label = off === 0 ? t('histToday') : off === 1 ? t('histYesterday') : day(from);
+    const dayLine = [t('histOn', { d: dur(on) }), t('histOff', { d: dur(Math.max(0, covered - on)) }), none > 5 * 60000 ? t('histNoData', { d: dur(none) }) : ''].filter(Boolean).join(' · ');
+
+    // One column per day: green = connected, grey = not connected, striped = no data.
+    const cols = [];
+    let total = 0;
+    let days = 0;
+    for (let k = range - 1; k >= 0; k--) {
+      const a = dayStart(k);
+      const b = Math.min(dayStart(k - 1), now);
+      const c = within(hist.cover, a, b, now);
+      const o = within(spans, a, b, now);
+      if (c > 0) { total += o; days++; }
+      const tip = `${day(a)}: ${t('histOn', { d: dur(o) })}, ${t('histOff', { d: dur(Math.max(0, c - o)) })}`;
+      const lbl = range === 7 ? t('days')[new Date(a).getDay()] : (k % 7 === 0 ? String(new Date(a).getDate()) : '');
+      cols.push(`<button type="button" data-act="hist-day" data-k="${k}" data-mac="${esc(d.macs[0])}" title="${esc(tip)}"><div class="col ${k === off ? 'sel' : ''}">
+        <div class="bar"><i class="on" style="height:${(o / (24 * HOUR) * 100).toFixed(2)}%"></i><i class="c" style="height:${(Math.max(0, c - o) / (24 * HOUR) * 100).toFixed(2)}%"></i></div>
+        <span>${esc(lbl)}</span></div></button>`);
+    }
+    const nav = (dir, enabled, sign) => `<button type="button" class="btn btn-sm btn-secondary" data-act="hist-nav" data-dir="${dir}" data-mac="${esc(d.macs[0])}" ${enabled ? '' : 'disabled'}>${sign}</button>`;
+    // Older days are to the left in English and to the right in Hebrew; the arrows point that way.
+    const arrow = (right) => `<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="${right ? 'M6 3l5 5-5 5' : 'M10 3L5 8l5 5'}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const prevSign = arrow(lang === 'he');
+    const nextSign = arrow(lang !== 'he');
+    return `${head}
+      <div class="lv-chart">
+        <div class="lv-row">
+          ${nav(1, off < range - 1, prevSign)}
+          <b class="lv-grow" style="text-align:center">${esc(label)}</b>
+          ${nav(-1, off > 0, nextSign)}
+        </div>
+        <div class="lv-tl lv-ltr">${piece(hist.cover, 'c')}${piece(spans, 'on')}${off === 0 ? `<i class="now" style="left:${pct(now)}"></i>` : ''}</div>
+        ${hours}
+        <p class="lv-hint" style="margin:.4rem 0 0">${esc(dayLine)}</p>
+      </div>
+      <div class="lv-chart" style="margin-top:.5rem">
+        <div class="lv-seg" style="margin:0">
+          <button type="button" class="${range === 7 ? 'on' : ''}" data-act="hist-range" data-r="7" data-mac="${esc(d.macs[0])}">${esc(t('histRange7'))}</button>
+          <button type="button" class="${range === 30 ? 'on' : ''}" data-act="hist-range" data-r="30" data-mac="${esc(d.macs[0])}">${esc(t('histRange30'))}</button>
+        </div>
+        <div class="lv-days-chart lv-ltr" ${lang === 'he' ? 'style="flex-direction:row-reverse"' : ''}>${cols.join('')}</div>
+        <p class="lv-hint" style="margin:.4rem 0 0">${days ? esc(t('histAvg', { n: days, d: dur(total / days) })) : ''}</p>
+        <div class="lv-legend"><span><i class="on"></i>${esc(t('histLegendOn'))}</span><span><i class="c"></i>${esc(t('histLegendOff'))}</span><span><i class="nd"></i>${esc(t('histLegendNone'))}</span></div>
+      </div>`;
+  }
+
   function renderDevice(d, taken) {
     const inHome = d.macs.some((m) => taken.has(m));
     const open = view.dev === d.macs[0];
     const emoji = iconFor(d.macs, d.name);
-    const sub = d.online ? [d.ip ? ltr(d.ip) : '', esc(linkText(d)), d.node ? `${esc(d.node)}` : ''].filter(Boolean).join(' · ') : esc(t('offline'));
+    const sub = d.online ? [d.ip ? ltr(d.ip) : '', esc(linkText(d)), d.node ? `${esc(d.node)}` : ''].filter(Boolean).join(' · ') : [esc(t('offline')), esc(historyNote(d))].filter(Boolean).join(' · ');
     const head = `
       <button type="button" class="lv-dev-head" data-act="dev" data-mac="${esc(d.macs[0])}">
         ${avatar(emoji, d.online)}
@@ -1218,6 +1387,7 @@
           <p class="lv-hint" style="margin:.3rem 0 0">${esc(t('routerNameHint'))}</p>
 
           <dl class="lv-facts">${facts.map(([k, v]) => `<dt>${esc(t(k))}</dt><dd>${v}</dd>`).join('')}</dl>
+          ${renderHistory(d)}
         </div>
       </div>`;
   }
@@ -1813,6 +1983,7 @@
           <label class="lv-label">${esc(t('offlineDelay'))}</label>
           <input class="form-control lv-ltr" type="number" inputmode="numeric" min="0" value="${esc(cfg.offlineDelay || 0)}" data-in="opt-num" data-key="offlineDelay">
           <div style="margin-top:.8rem">${check('lv-flags', t('appFlags'), cfg.syncAppFlags !== false, 'data-ch="opt-bool" data-key="syncAppFlags"')}</div>
+          <div style="margin-top:.5rem">${check('lv-hist', t('histSetting'), cfg.connectionHistory !== false, 'data-ch="opt-bool" data-key="connectionHistory"')}</div>
         </div>`}
       </div>`;
   }
@@ -1879,6 +2050,7 @@
     try {
       if (hb.showSpinner) hb.showSpinner();
       router = await hb.request('/devices', { host: cfg.host, port: cfg.port, username: cfg.username, password: cfg.password });
+      await loadHistory();
     } catch (e) {
       router = null;
       error = errText(e);
@@ -1998,7 +2170,20 @@
     const k = Number(el.dataset.k);
     if (act === 'connect') { connect(); return; }
     if (act === 'fix') { toggleFixed(el.dataset.mac); return; }
-    if (act === 'dev') { view.dev = view.dev === el.dataset.mac ? null : el.dataset.mac; view.picker = null; redraw(el); return; }
+    if (act === 'dev') {
+      view.dev = view.dev === el.dataset.mac ? null : el.dataset.mac;
+      view.picker = null;
+      view.histDay = 0;
+      redraw(el);
+      const d = view.dev && routerDevice(view.dev);
+      if (d && d.id && !hist.spans[d.id] && cfg.connectionHistory !== false) {
+        loadHistory(d.id).then(() => { if (view.dev === d.macs[0]) redraw(root.querySelector(`[data-act="dev"][data-mac="${d.macs[0]}"]`)); });
+      }
+      return;
+    }
+    if (act === 'hist-nav') { view.histDay = Math.max(0, (view.histDay || 0) + Number(el.dataset.dir)); redraw(el); return; }
+    if (act === 'hist-day') { view.histDay = Number(el.dataset.k); redraw(el); return; }
+    if (act === 'hist-range') { view.histRange = Number(el.dataset.r); view.histDay = 0; redraw(el); return; }
     if (act === 'filter') { view.filter = el.dataset.f; view.search = ''; view.limit = PAGE; render(); return; }
     if (act === 'icon') {
       const key = `${el.dataset.where}:${el.dataset.mac}`;

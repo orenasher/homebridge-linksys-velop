@@ -200,6 +200,24 @@ paused, or on a schedule) and which tiles it has. Tap a card to:
 Devices that are already under **Parental Controls** in the Linksys app are added
 automatically.
 
+### Connection history
+
+Every device in the list has a **Connected time** chart in its details, built from the
+router's device list that the plugin reads every 15 seconds.
+
+- **The day:** a 24-hour bar, green when the device was connected. Use the arrows (or tap
+  a column below) to look at earlier days, up to a month back.
+- **7 or 30 days:** one column per day, showing how many hours the device was connected,
+  and the daily average.
+- Striped means there is no data: Homebridge was not running then.
+- Devices that are not connected show when they were last seen, right in the list.
+
+The history starts when you install this version and is kept for 31 days, in
+`linksys-velop-history.json` in the Homebridge storage folder. The router does not report
+how much data each device uses, so the charts show connected time only. A phone that
+changes its private Wi-Fi address appears to the router as a new device, with a new
+history. To turn it off: **More options** → untick **Keep a connection history**.
+
 ### Icons
 
 Every device gets an icon that the plugin guesses from its name and from what the
@@ -354,6 +372,7 @@ Everything else is optional:
 | `pollInterval` | `15` | Seconds between refreshes. |
 | `offlineDelay` | `0` | Seconds a device must be gone before it shows as not connected. |
 | `syncAppFlags` | `true` | Keep the "Paused" label in the Linksys app in step. |
+| `connectionHistory` | `true` | Keep a connection history for every device (charts on the settings screen). |
 | `speedTest` | `false` | Add the Speed Test switch and the Download and Upload sensors. |
 | `speedTestHours` | `12` | Run the speed test every this many hours. `0` = only when asked. |
 | `internetSensor` | `false` | Add the Internet sensor. |
@@ -463,6 +482,18 @@ The tests run the plugin against a mock router and need nothing but Node.js.
 - בראש הרשימה יש סינון: **הכול**, **מחוברים**, **לא מחוברים**, **🏠 בבית** (המכשירים שב-Apple Home).
 - 🏠 ליד מכשיר: הוא ב-Apple Home. 📌: יש לו IP קבוע.
 - לחיצה על מכשיר פותחת את הפרטים שלו: אייקון, הוספה ל-Apple Home, שם בראוטר, IP קבוע, כתובת MAC ויצרן.
+
+### היסטוריית חיבור
+
+בפרטים של כל מכשיר ברשימה יש גרף **זמן חיבור**. הוא נבנה מרשימת המכשירים של הראוטר, שהפלאגין קורא כל 15 שניות.
+
+1. פותחים את **המכשירים ברשת שלך** ולוחצים על מכשיר.
+2. **היום:** פס של 24 שעות, ירוק כשהמכשיר היה מחובר. החצים (או לחיצה על עמודה למטה) עוברים לימים קודמים, עד חודש אחורה.
+3. **7 או 30 ימים:** עמודה לכל יום, עם כמה שעות המכשיר היה מחובר, וממוצע יומי.
+4. מפוספס = אין נתונים, כי Homebridge לא פעל אז.
+5. ליד מכשיר לא מחובר כתוב ברשימה מתי הוא נראה לאחרונה.
+
+ההיסטוריה נאספת מהרגע שמתקינים את הגרסה הזו ונשמרת 31 יום. הראוטר לא מדווח כמה נתונים כל מכשיר צורך, לכן הגרפים מראים רק זמן חיבור. טלפון שמחליף כתובת Wi-Fi פרטית נראה לראוטר כמכשיר חדש, עם היסטוריה חדשה. לכיבוי: **אפשרויות נוספות** ← מורידים את הסימון מ-**שמור היסטוריית חיבור**.
 
 ### בחירת אייקון
 
