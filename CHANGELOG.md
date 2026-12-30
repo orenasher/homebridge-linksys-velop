@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.14.0
+
+**What's new**
+
+- 🌍 **The settings screen in 14 languages.** Pick one from the **Language** menu at the top: 🇺🇸 English (default), 🇮🇱 עברית, 🇸🇦 العربية, 🇫🇷 Français, 🇩🇪 Deutsch, 🇪🇸 Español, 🇧🇷 Português, 🇷🇺 Русский, 🇺🇦 Українська, 🇬🇷 Ελληνικά, 🇬🇪 ქართული, 🇮🇳 हिन्दी, 🇨🇳 中文, 🇯🇵 日本語. Arabic and Hebrew are shown right to left, and dates follow the chosen language.
+- Nothing changes in Apple Home: tile names stay as they are.
+
+**מה חדש**
+
+- 🌍 **מסך ההגדרות ב-14 שפות.** בוחרים בתפריט **Language** בראש המסך: 🇺🇸 אנגלית (ברירת המחדל), 🇮🇱 עברית, 🇸🇦 ערבית, 🇫🇷 צרפתית, 🇩🇪 גרמנית, 🇪🇸 ספרדית, 🇧🇷 פורטוגזית, 🇷🇺 רוסית, 🇺🇦 אוקראינית, 🇬🇷 יוונית, 🇬🇪 גאורגית, 🇮🇳 הינדית, 🇨🇳 סינית, 🇯🇵 יפנית. ערבית ועברית מוצגות מימין לשמאל, והתאריכים מוצגים לפי השפה שנבחרה.
+- ב-Apple Home לא משתנה כלום: שמות האריחים נשארים כמו שהם.
+
 ## 1.13.1
 
 **What's new**

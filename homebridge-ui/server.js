@@ -390,7 +390,20 @@ function securityTrust(body) {
   return securityLog();
 }
 
-const handlers = { '/history': connectionHistory, '/speedtest': speedTest, '/internet': internetLog, '/devices': listDevices, '/rename': renameDevice, '/fixed-ip': setFixedAddresses, '/forget': forgetDevices, '/security': securityLog, '/security-trust': securityTrust };
+/** The texts of the settings screen in one language (public/i18n/<code>.json). */
+function translations(body) {
+  const fs = require('fs');
+  const path = require('path');
+  const code = String((body && body.code) || '');
+  if (!/^[a-z]{2}$/.test(code)) throw new Error('Unknown language');
+  try {
+    return JSON.parse(fs.readFileSync(path.join(__dirname, 'public', 'i18n', `${code}.json`), 'utf8'));
+  } catch (e) {
+    throw new Error('Unknown language');
+  }
+}
+
+const handlers = { '/i18n': translations, '/history': connectionHistory, '/speedtest': speedTest, '/internet': internetLog, '/devices': listDevices, '/rename': renameDevice, '/fixed-ip': setFixedAddresses, '/forget': forgetDevices, '/security': securityLog, '/security-trust': securityTrust };
 
 function start() {
   if (!process.send) {
@@ -414,4 +427,4 @@ function start() {
 
 if (require.main === module) start();
 
-module.exports = { connectionHistory, securityLog, securityTrust, speedTest, internetLog, listDevices, renameDevice, setFixedAddresses, forgetDevices, reservationLabel, usableAddress };
+module.exports = { translations, connectionHistory, securityLog, securityTrust, speedTest, internetLog, listDevices, renameDevice, setFixedAddresses, forgetDevices, reservationLabel, usableAddress };

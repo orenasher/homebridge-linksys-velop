@@ -33,15 +33,87 @@
         "default": "en",
         "oneOf": [
           {
-            "title": "English",
+            "title": "🇺🇸 English",
             "enum": [
               "en"
             ]
           },
           {
-            "title": "עברית (Hebrew)",
+            "title": "🇮🇱 עברית (Hebrew)",
             "enum": [
               "he"
+            ]
+          },
+          {
+            "title": "🇸🇦 العربية (Arabic)",
+            "enum": [
+              "ar"
+            ]
+          },
+          {
+            "title": "🇫🇷 Français (French)",
+            "enum": [
+              "fr"
+            ]
+          },
+          {
+            "title": "🇩🇪 Deutsch (German)",
+            "enum": [
+              "de"
+            ]
+          },
+          {
+            "title": "🇪🇸 Español (Spanish)",
+            "enum": [
+              "es"
+            ]
+          },
+          {
+            "title": "🇧🇷 Português (Portuguese)",
+            "enum": [
+              "pt"
+            ]
+          },
+          {
+            "title": "🇷🇺 Русский (Russian)",
+            "enum": [
+              "ru"
+            ]
+          },
+          {
+            "title": "🇺🇦 Українська (Ukrainian)",
+            "enum": [
+              "uk"
+            ]
+          },
+          {
+            "title": "🇬🇷 Ελληνικά (Greek)",
+            "enum": [
+              "el"
+            ]
+          },
+          {
+            "title": "🇬🇪 ქართული (Georgian)",
+            "enum": [
+              "ka"
+            ]
+          },
+          {
+            "title": "🇮🇳 हिन्दी (Hindi)",
+            "enum": [
+              "hi"
+            ]
+          },
+          {
+            "title": "🇨🇳 中文 (Chinese)",
+            "enum": [
+              "zh"
+            ]
+          },
+          {
+            "title": "🇯🇵 日本語 (Japanese)",
+            "enum": [
+              "ja"
             ]
           }
         ]

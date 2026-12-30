@@ -368,3 +368,14 @@ test('settings screen server runs the router speed test and lists its results', 
   router.noSpeedTest = true;
   assert.equal((await speedTest(login)).supported, false);
 });
+
+test('settings screen server serves the texts of each language, and nothing else', () => {
+  const { translations } = require('../homebridge-ui/server');
+  for (const code of ['ar', 'fr', 'de', 'es', 'pt', 'ru', 'uk', 'el', 'ka', 'hi', 'zh', 'ja']) {
+    const texts = translations({ code });
+    assert.equal(typeof texts.router, 'string', code);
+    assert.equal(texts.days.length, 7, code);
+  }
+  assert.throws(() => translations({ code: '../server' }));
+  assert.throws(() => translations({ code: 'xx' }));
+});

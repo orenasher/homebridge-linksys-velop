@@ -336,8 +336,10 @@ Then open the plugin settings and fill in:
 
 Tap **Find devices**, open the devices you want and turn on **In Apple Home**, save,
 and restart Homebridge.
-The settings screen is in English. Hebrew can be chosen from the **Language** menu
-at the top of the screen.
+The settings screen is in English by default. The **Language** menu at the top switches it to
+any of 14 languages: 🇺🇸 English, 🇮🇱 עברית, 🇸🇦 العربية, 🇫🇷 Français, 🇩🇪 Deutsch, 🇪🇸 Español,
+🇧🇷 Português, 🇷🇺 Русский, 🇺🇦 Українська, 🇬🇷 Ελληνικά, 🇬🇪 ქართული, 🇮🇳 हिन्दी, 🇨🇳 中文 and 🇯🇵 日本語.
+Hebrew and Arabic are shown right to left. The choice is saved with the plugin settings.
 
 
 > 📢 **Stay updated:** [follow the WhatsApp channel](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M) for new plugins and updates first. Need help? Ask in the [WhatsApp community](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5), the [Facebook group](https://www.facebook.com/share/g/1DbzBW7MWB/) or on [Telegram](https://t.me/homekitisrael). Also on [Instagram](https://www.instagram.com/homekitisrael) and [TikTok](https://www.tiktok.com/@homekitisrael).
@@ -357,7 +359,7 @@ Everything else is optional:
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| `language` | `"en"` | Language of the settings screen: `"en"` or `"he"` (Hebrew). |
+| `language` | `"en"` | Language of the settings screen: `en`, `he`, `ar`, `fr`, `de`, `es`, `pt`, `ru`, `uk`, `el`, `ka`, `hi`, `zh` or `ja`. |
 | `autoDiscover` | `true` | Add every device that has a parental-control rule on the router. |
 | `grouping` | `"device"` | `"device"`: one tile per device. `"single"`: one tile for everything. |
 | `groupName` | plugin name | Name of the single tile. |
@@ -465,7 +467,7 @@ The tests run the plugin against a mock router and need nothing but Node.js.
 ### התקנה, שלב אחר שלב
 
 1. ב-Homebridge UI, בלשונית התוספים, מחפשים **Linksys Velop** ומתקינים.
-2. פותחים את הגדרות הפלאגין. בראש המסך, בתפריט **Language**, בוחרים **עברית**.
+2. פותחים את הגדרות הפלאגין. בראש המסך, בתפריט **Language**, בוחרים **🇮🇱 עברית**. יש בתפריט 14 שפות: אנגלית (ברירת המחדל), עברית, ערבית, צרפתית, גרמנית, ספרדית, פורטוגזית, רוסית, אוקראינית, יוונית, גאורגית, הינדית, סינית ויפנית.
 3. ממלאים את **כתובת הראוטר** (כתובת ה-IP של הנקודה הראשית) ואת **סיסמת הניהול של הראוטר**. זו לא סיסמת ה-Wi-Fi.
 4. לוחצים **מצא מכשירים**.
 5. ברשימה **המכשירים ברשת שלך** לוחצים על מכשיר ומפעילים **ב-Apple Home**.

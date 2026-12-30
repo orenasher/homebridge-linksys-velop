@@ -844,6 +844,35 @@
 
   const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
   const SCHOOL_DAYS = { he: ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday'], en: ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'] };
+  SCHOOL_DAYS.ar = SCHOOL_DAYS.he;
+  // Languages of this screen. English and Hebrew are built in; the others are loaded from i18n/<code>.json.
+  const LANGS = [
+    { code: 'en', flag: '🇺🇸', name: 'English', locale: 'en-GB' },
+    { code: 'he', flag: '🇮🇱', name: 'עברית', locale: 'he-IL', rtl: true },
+    { code: 'ar', flag: '🇸🇦', name: 'العربية', locale: 'ar-u-nu-latn', rtl: true },
+    { code: 'fr', flag: '🇫🇷', name: 'Français', locale: 'fr-FR' },
+    { code: 'de', flag: '🇩🇪', name: 'Deutsch', locale: 'de-DE' },
+    { code: 'es', flag: '🇪🇸', name: 'Español', locale: 'es-ES' },
+    { code: 'pt', flag: '🇧🇷', name: 'Português', locale: 'pt-BR' },
+    { code: 'ru', flag: '🇷🇺', name: 'Русский', locale: 'ru-RU' },
+    { code: 'uk', flag: '🇺🇦', name: 'Українська', locale: 'uk-UA' },
+    { code: 'el', flag: '🇬🇷', name: 'Ελληνικά', locale: 'el-GR' },
+    { code: 'ka', flag: '🇬🇪', name: 'ქართული', locale: 'ka-GE' },
+    { code: 'hi', flag: '🇮🇳', name: 'हिन्दी', locale: 'hi-IN-u-nu-latn' },
+    { code: 'zh', flag: '🇨🇳', name: '中文', locale: 'zh-CN' },
+    { code: 'ja', flag: '🇯🇵', name: '日本語', locale: 'ja-JP' },
+  ];
+  const langInfo = (code) => LANGS.find((l) => l.code === code) || LANGS[0];
+  const isRtl = () => !!langInfo(lang).rtl;
+  const pickLang = (code) => (LANGS.some((l) => l.code === code) ? code : 'en');
+  /** Fetch a language's texts from the settings server once; English fills any gap. */
+  async function loadLang(code) {
+    if (TEXT[code]) return;
+    try {
+      const texts = await hb.request('/i18n', { code });
+      if (texts && typeof texts === 'object') TEXT[code] = texts;
+    } catch (e) { /* stays in English */ }
+  }
   const PRESETS = [
     { key: 'presetNight', emoji: '🌙', start: '22:00', end: '07:00' },
     { key: 'presetSchool', emoji: '🏫', start: '08:00', end: '13:00', school: true },
@@ -1211,7 +1240,7 @@
     let tag = '';
     if (router && router.dhcp) {
       const moved = d.fixedIp && d.ip && d.fixedIp !== d.ip ? ` ${d.fixedIp}` : '';
-      const dir = lang === 'he' ? 'rtl' : 'ltr';
+      const dir = isRtl() ? 'rtl' : 'ltr';
       tag = d.fixedIp ? `<span class="lv-ip fixed" dir="${dir}">${esc(t('ipFixed') + moved)}</span>` : `<span class="lv-ip" dir="${dir}">${esc(t('ipDynamic'))}</span>`;
     }
     return `${ltr(d.ip || d.fixedIp)} ${tag}`;
@@ -1308,8 +1337,8 @@
     const nav = (dir, enabled, sign) => `<button type="button" class="btn btn-sm btn-secondary" data-act="hist-nav" data-dir="${dir}" data-mac="${esc(d.macs[0])}" ${enabled ? '' : 'disabled'}>${sign}</button>`;
     // Older days are to the left in English and to the right in Hebrew; the arrows point that way.
     const arrow = (right) => `<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="${right ? 'M6 3l5 5-5 5' : 'M10 3L5 8l5 5'}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-    const prevSign = arrow(lang === 'he');
-    const nextSign = arrow(lang !== 'he');
+    const prevSign = arrow(isRtl());
+    const nextSign = arrow(!isRtl());
     return `${head}
       <div class="lv-chart">
         <div class="lv-row">
@@ -1326,7 +1355,7 @@
           <button type="button" class="${range === 7 ? 'on' : ''}" data-act="hist-range" data-r="7" data-mac="${esc(d.macs[0])}">${esc(t('histRange7'))}</button>
           <button type="button" class="${range === 30 ? 'on' : ''}" data-act="hist-range" data-r="30" data-mac="${esc(d.macs[0])}">${esc(t('histRange30'))}</button>
         </div>
-        <div class="lv-days-chart lv-ltr" ${lang === 'he' ? 'style="flex-direction:row-reverse"' : ''}>${cols.join('')}</div>
+        <div class="lv-days-chart lv-ltr" ${isRtl() ? 'style="flex-direction:row-reverse"' : ''}>${cols.join('')}</div>
         <p class="lv-hint" style="margin:.4rem 0 0">${days ? esc(t('histAvg', { n: days, d: dur(total / days) })) : ''}</p>
         <div class="lv-legend"><span><i class="on"></i>${esc(t('histLegendOn'))}</span><span><i class="c"></i>${esc(t('histLegendOff'))}</span><span><i class="nd"></i>${esc(t('histLegendNone'))}</span></div>
       </div>`;
@@ -1476,7 +1505,7 @@
   const hhmm = (ms) => new Date(ms).toTimeString().slice(0, 5);
   function day(ms) {
     try {
-      return new Date(ms).toLocaleDateString(lang === 'he' ? 'he-IL' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'numeric' });
+      return new Date(ms).toLocaleDateString(langInfo(lang).locale, { weekday: 'short', day: 'numeric', month: 'numeric' });
     } catch (e) { return new Date(ms).toISOString().slice(0, 10); }
   }
   const REASON_KEY = { wan: 'reasonWan', internet: 'reasonInternet', router: 'reasonRouter' };
@@ -2003,14 +2032,14 @@
           <span class="lv-chip">🛡️ ${esc(t('chipRules', { n: router.rules.length, max: router.maxRules || '?' }))}</span>
         </div>`;
     } else status = `<div class="lv-status lv-hint" style="margin-bottom:0">${esc(t('needLogin', { button }))}</div>`;
-    root.setAttribute('dir', lang === 'he' ? 'rtl' : 'ltr');
+    root.setAttribute('dir', isRtl() ? 'rtl' : 'ltr');
+    root.setAttribute('lang', lang);
     root.innerHTML = `
       <div class="lv-row" style="margin-bottom:.6rem">
         <span class="lv-grow lv-hint" style="margin:0">${esc(t('testedOn'))}</span>
-        <label class="lv-hint" style="margin:0" for="lv-lang">${esc(t('language'))}</label>
+        <label class="lv-hint" style="margin:0;white-space:nowrap;flex:0 0 auto" for="lv-lang">${esc(t('language'))}</label>
         <select class="form-select" id="lv-lang" style="width:auto" data-ch="language">
-          <option value="en" ${lang === 'en' ? 'selected' : ''}>English</option>
-          <option value="he" ${lang === 'he' ? 'selected' : ''}>עברית</option>
+          ${LANGS.map((l) => `<option value="${l.code}" ${lang === l.code ? 'selected' : ''}>${l.flag} ${esc(l.name)}</option>`).join('')}
         </select>
       </div>
       <div class="lv-box">
@@ -2321,9 +2350,10 @@
     const kind = el.dataset.ch;
     if (kind === 'layout') { if (el.value === 'single') cfg.grouping = 'single'; else delete cfg.grouping; push(); render(); return; }
     if (kind === 'language') {
-      lang = el.value === 'he' ? 'he' : 'en';
-      if (lang === 'he') cfg.language = 'he'; else delete cfg.language;
-      push(); render();
+      const code = pickLang(el.value);
+      if (code === 'en') delete cfg.language; else cfg.language = code;
+      push();
+      loadLang(code).then(() => { lang = code; render(); });
       return;
     }
     if (kind === 'rename') { rename(el); return; }
@@ -2387,7 +2417,8 @@
       if (Array.isArray(blocks) && blocks.length) cfg = blocks[0];
       else { push(); }
     } catch (e) { /* start with an empty configuration */ }
-    lang = cfg.language === 'he' ? 'he' : 'en'; // English unless Hebrew was chosen on this screen
+    lang = pickLang(cfg.language); // English unless another language was chosen on this screen
+    await loadLang(lang);
     // The dot on an avatar is ringed in the page colour.
     try {
       const bg = getComputedStyle(document.body).backgroundColor;
