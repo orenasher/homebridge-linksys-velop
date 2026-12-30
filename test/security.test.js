@@ -361,6 +361,14 @@ test('dangerous sites: AdGuard Home', async (t) => {
   await assert.rejects(bad.poll(), /password/);
 });
 
+test('dangerous sites: an address with a mistake is never in the error (it can hold a password)', async () => {
+  for (const type of ['adguard', 'pihole']) {
+    for (const url of ['http://admin:s3cret@192.168.1.5:99999', 'admin:s3cret@192.168.1 .5', 'http://admin:s3cret@', 'ftp://admin:s3cret@nope.invalid']) {
+      await assert.rejects(new DnsWatch({ type, url }).poll(), (e) => !/s3cret|admin/.test(`${e.message} ${e.stack.split('\n')[0]}`), url);
+    }
+  }
+});
+
 test('dangerous sites: Pi-hole', async (t) => {
   const start = 1765216800000;
   const url = await jsonServer(t, {

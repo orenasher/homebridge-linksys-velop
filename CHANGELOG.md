@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.15.2
+
+**What's new**
+
+- 🔒 **Your AdGuard Home / Pi-hole password stays out of the log.** If the address had a mistake and also contained a user name and password, the whole address was written to the log and shown in the settings screen. Now they only say that the address is not valid.
+
+**מה חדש**
+
+- 🔒 **הסיסמה של AdGuard Home או Pi-hole לא מופיעה בלוג.** אם הייתה טעות בכתובת והיא כללה גם שם משתמש וסיסמה, הכתובת המלאה נכתבה בלוג והוצגה במסך ההגדרות. עכשיו כתוב רק שהכתובת לא תקינה.
+
 ## 1.15.1
 
 **What's new**
