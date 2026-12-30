@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.15.0
+
+**What's new**
+
+- 🏷️ **Keep device names.** Sometimes the router drops a name you gave a device. Turn on **Keep device names** in **More options**: the plugin remembers each name by MAC address and writes it back when the router loses it (at most once an hour per device, noted in the log). To remove a name, clear it in the device's details on the settings screen. Off by default.
+
+**מה חדש**
+
+- 🏷️ **שמירת שמות המכשירים.** לפעמים הראוטר מאבד שם שנתת למכשיר. מפעילים **שמור את שמות המכשירים** ב-**אפשרויות נוספות**, והפלאגין זוכר כל שם לפי כתובת ה-MAC ומחזיר אותו לבד כשהראוטר מאבד אותו (לכל היותר פעם בשעה לכל מכשיר, ורשום ביומן). כדי למחוק שם, מרוקנים אותו בפרטים של המכשיר במסך ההגדרות. כבוי כברירת מחדל.
+
 ## 1.14.0
 
 **What's new**

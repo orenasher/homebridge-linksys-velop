@@ -554,3 +554,19 @@ test('connection history can be switched off', async (t) => {
   const { platform } = await boot(t, { connectionHistory: false });
   assert.equal(platform.history, null);
 });
+
+test('keep names: a name the router loses is written back', async (t) => {
+  const { platform, router } = await boot(t, { keepNames: true });
+  const d = router.state.devices.find((x) => !x.nodeType && !x.isAuthority);
+  d.properties = (d.properties || []).filter((p) => p.name !== 'userDeviceName').concat([{ name: 'userDeviceName', value: 'Living room TV' }]);
+  await platform.poll();
+  d.properties = d.properties.filter((p) => p.name !== 'userDeviceName');
+  await platform.poll();
+  await platform.poll();
+  await until(() => (d.properties || []).some((p) => p.name === 'userDeviceName' && p.value === 'Living room TV'), 2000);
+});
+
+test('keep names is off by default', async (t) => {
+  const { platform } = await boot(t, {});
+  assert.equal(platform.names, null);
+});

@@ -152,7 +152,7 @@
 "poll":"Intervalo de atualização (segundos)",
 "offlineDelay":"Segundos de espera antes de mostrar um dispositivo como não conectado",
 "appFlags":"Manter sincronizada a etiqueta \"Paused\" do app Linksys",
-"days":["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"],
+"days":["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
 "saveNote":"Toque em Salvar abaixo e reinicie o Homebridge para aplicar as mudanças.",
 "language":"Idioma",
 "testedOn":"Testado somente no Linksys Velop MX4200.",
@@ -315,4 +315,6 @@
 "evMalware":"{who} tentou acessar um site perigoso: {d}",
 "rk_updates":"ajustes de atualização automática mudaram",
 "rk_updatesOff":"atualizações automáticas do roteador desligadas",
-"labelSpeedtest":"Speed Test"}
+"labelSpeedtest":"Speed Test",
+"keepNames":"Manter os nomes dos dispositivos",
+"keepNamesHint":"Lembra o nome que você deu a cada dispositivo no roteador, pelo endereço MAC, e o coloca de volta se o roteador o perder. Para remover um nome, apague-o aqui nos detalhes do dispositivo (não no app Linksys). Vale depois de Salvar e reiniciar o Homebridge."}

@@ -7,6 +7,7 @@
 
 const { JnapClient, ACTIONS } = require('../lib/jnap');
 const { runSpeedTest, speedHistory, unsupported } = require('../lib/speedtest');
+const { rememberName } = require('../lib/names');
 const { normMac, ruleMacs, deviceView } = require('../lib/parental');
 const { describe, DAYS } = require('../lib/schedule');
 
@@ -201,6 +202,13 @@ async function renameDevice(body) {
   // An empty name removes the custom name, so the device shows the name it reports itself.
   const change = name ? { propertiesToModify: [{ name: 'userDeviceName', value: name }] } : { propertiesToRemove: ['userDeviceName'] };
   await client.call(ACTIONS.SET_DEVICE_PROPERTIES, { deviceID: id, ...change });
+  // Tell the plugin's name memory, so a name cleared here on purpose is not written back.
+  if (Array.isArray(body.macs) && body.macs.length) {
+    try {
+      const dir = process.env.HOMEBRIDGE_STORAGE_PATH || require('path').join(require('os').homedir(), '.homebridge');
+      rememberName(require('path').join(dir, 'linksys-velop-names.json'), body.macs, name);
+    } catch (e) { /* the name is saved on the router either way */ }
+  }
   return { id, name };
 }
 

@@ -79,3 +79,20 @@ test('settings screen server reads the connection history', () => {
     if (before === undefined) delete process.env.HOMEBRIDGE_STORAGE_PATH; else process.env.HOMEBRIDGE_STORAGE_PATH = before;
   }
 });
+
+test('names: remembered by MAC, written back after the router loses one, and forgotten when cleared in the settings', async (t) => {
+  const { NameMemory, rememberName } = require('../lib/names');
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'velop-names-')), 'n.json');
+  const mem = new NameMemory(file);
+  const named = (name) => [{ deviceID: 'a', knownInterfaces: [{ macAddress: '02:00:00:00:00:01' }], connections: [], properties: name ? [{ name: 'userDeviceName', value: name }] : [] }];
+  assert.deepEqual(mem.check(named('Phone'), 1000), []);
+  assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).names['02:00:00:00:00:01'].name, 'Phone');
+  assert.deepEqual(mem.check(named(''), 2000), [], 'one reading without the name is not enough');
+  const lost = mem.check(named(''), 3000);
+  assert.deepEqual(lost, [{ deviceID: 'a', name: 'Phone', macs: ['02:00:00:00:00:01'] }]);
+  assert.deepEqual(mem.check(named(''), 4000), [], 'at most once an hour');
+  rememberName(file, ['02:00:00:00:00:01'], '');
+  const fresh = new NameMemory(file);
+  fresh.check(named(''), 5000);
+  assert.deepEqual(fresh.check(named(''), 6000), [], 'cleared on purpose: not written back');
+});

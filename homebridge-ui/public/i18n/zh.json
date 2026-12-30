@@ -152,7 +152,7 @@
 "poll":"刷新间隔（秒）",
 "offlineDelay":"设备显示为未连接前等待的秒数",
 "appFlags":"同步 Linksys App 中的“Paused”标签",
-"days":["日","一","二","三","四","五","六"],
+"days":["日", "一", "二", "三", "四", "五", "六"],
 "saveNote":"点按下方的保存并重启 Homebridge 使更改生效。",
 "language":"语言",
 "testedOn":"仅在 Linksys Velop MX4200 上测试过。",
@@ -315,4 +315,6 @@
 "evMalware":"{who} 试图访问危险网站：{d}",
 "rk_updates":"自动更新设置已更改",
 "rk_updatesOff":"路由器自动更新已关闭",
-"labelSpeedtest":"Speed Test"}
+"labelSpeedtest":"Speed Test",
+"keepNames":"保留设备名称",
+"keepNamesHint":"按 MAC 地址记住你在路由器上为每台设备起的名字，路由器丢失时自动写回。要删除名字，请在这里的设备详情中清空（不要在 Linksys App 中）。保存并重启 Homebridge 后生效。"}

@@ -200,6 +200,14 @@ paused, or on a schedule) and which tiles it has. Tap a card to:
 Devices that are already under **Parental Controls** in the Linksys app are added
 automatically.
 
+### Keeping device names
+
+Sometimes the router drops a name you gave a device. Turn on **Keep device names** in
+**More options** and the plugin remembers every name by MAC address (in
+`linksys-velop-names.json`) and writes it back when the router loses it, at most once an
+hour per device. The log shows when that happens. To remove a name for good, clear it in
+the device's details on this screen, not in the Linksys app. Off by default.
+
 ### Connection history
 
 Every device in the list has a **Connected time** chart in its details, built from the
@@ -374,6 +382,7 @@ Everything else is optional:
 | `pollInterval` | `15` | Seconds between refreshes. |
 | `offlineDelay` | `0` | Seconds a device must be gone before it shows as not connected. |
 | `syncAppFlags` | `true` | Keep the "Paused" label in the Linksys app in step. |
+| `keepNames` | `false` | Remember device names by MAC address and write a lost name back to the router. |
 | `connectionHistory` | `true` | Keep a connection history for every device (charts on the settings screen). |
 | `speedTest` | `false` | Add the Speed Test switch and the Download and Upload sensors. |
 | `speedTestHours` | `12` | Run the speed test every this many hours. `0` = only when asked. |
@@ -484,6 +493,15 @@ The tests run the plugin against a mock router and need nothing but Node.js.
 - בראש הרשימה יש סינון: **הכול**, **מחוברים**, **לא מחוברים**, **🏠 בבית** (המכשירים שב-Apple Home).
 - 🏠 ליד מכשיר: הוא ב-Apple Home. 📌: יש לו IP קבוע.
 - לחיצה על מכשיר פותחת את הפרטים שלו: אייקון, הוספה ל-Apple Home, שם בראוטר, IP קבוע, כתובת MAC ויצרן.
+
+### שמירת שמות המכשירים
+
+לפעמים הראוטר מאבד שם שנתת למכשיר. כדי שהשם יחזור לבד:
+
+1. פותחים **אפשרויות נוספות** ומפעילים **שמור את שמות המכשירים**.
+2. לוחצים **שמור** ומפעילים מחדש את Homebridge.
+
+מעכשיו הפלאגין זוכר כל שם לפי כתובת ה-MAC. כשהראוטר מאבד שם, הפלאגין כותב אותו בחזרה, לכל היותר פעם בשעה לכל מכשיר, ורושם את זה ביומן. כדי למחוק שם לתמיד, מרוקנים אותו בפרטים של המכשיר במסך הזה, לא באפליקציית Linksys. כבוי כברירת מחדל.
 
 ### היסטוריית חיבור
 

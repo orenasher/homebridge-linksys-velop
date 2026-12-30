@@ -381,6 +381,8 @@
       agoHour: '{n} h ago',
       agoDay: '{n} days ago',
       histSetting: 'Keep a connection history for every device (charts in each device\'s details)',
+      keepNames: 'Keep device names',
+      keepNamesHint: 'Remembers the name you gave each device on the router, by its MAC address, and writes it back if the router loses it. To remove a name, clear it here in the device\'s details (not in the Linksys app). Takes effect after Save and a restart of Homebridge.',
       speedTitle: 'Internet speed',
       speedRun: 'Run a speed test',
       speedRunning: 'Testing... this takes about a minute.',
@@ -689,6 +691,8 @@
       agoHour: 'לפני {n} שע׳',
       agoDay: 'לפני {n} ימים',
       histSetting: 'שמור היסטוריית חיבור לכל מכשיר (גרפים בפרטים של כל מכשיר)',
+      keepNames: 'שמור את שמות המכשירים',
+      keepNamesHint: 'זוכר את השם שנתת לכל מכשיר בראוטר, לפי כתובת ה-MAC שלו, ומחזיר אותו לבד אם הראוטר מאבד אותו. כדי למחוק שם, מרוקנים אותו כאן בפרטים של המכשיר (לא באפליקציית Linksys). נכנס לתוקף אחרי שמירה והפעלה מחדש של Homebridge.',
       speedTitle: 'מהירות אינטרנט',
       speedRun: 'בדוק מהירות עכשיו',
       speedRunning: 'בודק... זה לוקח בערך דקה.',
@@ -2012,6 +2016,11 @@
           <input class="form-control lv-ltr" type="number" inputmode="numeric" min="0" value="${esc(cfg.offlineDelay || 0)}" data-in="opt-num" data-key="offlineDelay">
           <div style="margin-top:.8rem">${check('lv-flags', t('appFlags'), cfg.syncAppFlags !== false, 'data-ch="opt-bool" data-key="syncAppFlags"')}</div>
           <div style="margin-top:.5rem">${check('lv-hist', t('histSetting'), cfg.connectionHistory !== false, 'data-ch="opt-bool" data-key="connectionHistory"')}</div>
+          <label class="lv-switchrow">
+            <span style="font-size:1.3rem">🏷️</span>
+            <span class="lv-grow"><b>${esc(t('keepNames'))}</b><div class="lv-sub" style="white-space:normal">${esc(t('keepNamesHint'))}</div></span>
+            ${toggle(cfg.keepNames === true, 'data-ch="opt-bool" data-key="keepNames"')}
+          </label>
         </div>`}
       </div>`;
   }
@@ -2099,7 +2108,7 @@
     const show = (text, cls) => { if (status) { status.textContent = text; status.className = `lv-note ${cls}`; } };
     show(t('saving'), '');
     try {
-      await hb.request('/rename', { host: cfg.host, port: cfg.port, username: cfg.username, password: cfg.password, id: d.id, name });
+      await hb.request('/rename', { host: cfg.host, port: cfg.port, username: cfg.username, password: cfg.password, id: d.id, name, macs: d.macs });
       d.name = name || d.hostname;
       d.custom = !!name;
       show(`${t('saved')} ✓`, 'lv-ok');

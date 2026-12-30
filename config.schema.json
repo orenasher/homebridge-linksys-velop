@@ -170,6 +170,11 @@
         "default": false,
         "description": "Restarting the main node takes the whole network down for a few minutes."
       },
+      "keepNames": {
+        "title": "Keep device names (write a name back if the router loses it)",
+        "type": "boolean",
+        "default": false
+      },
       "connectionHistory": {
         "title": "Keep a connection history for every device (charts on the settings screen)",
         "type": "boolean",

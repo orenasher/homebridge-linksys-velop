@@ -152,7 +152,7 @@
 "poll":"更新間隔（秒）",
 "offlineDelay":"未接続と表示するまでの待ち秒数",
 "appFlags":"Linksys アプリの「Paused」表示を同期する",
-"days":["日","月","火","水","木","金","土"],
+"days":["日", "月", "火", "水", "木", "金", "土"],
 "saveNote":"下の保存をタップし、Homebridge を再起動すると変更が反映されます。",
 "language":"言語",
 "testedOn":"Linksys Velop MX4200 でのみ動作確認済み。",
@@ -315,4 +315,6 @@
 "evMalware":"{who} が危険なサイトにアクセスしようとした：{d}",
 "rk_updates":"自動アップデート設定が変更された",
 "rk_updatesOff":"ルーターの自動アップデートがオフ",
-"labelSpeedtest":"Speed Test"}
+"labelSpeedtest":"Speed Test",
+"keepNames":"デバイス名を保持",
+"keepNamesHint":"ルーターで各デバイスに付けた名前を MAC アドレスごとに記憶し、ルーターが名前を失ったら書き戻します。名前を消すには、ここのデバイス詳細で空にしてください（Linksys アプリではなく）。保存して Homebridge を再起動すると有効になります。"}
