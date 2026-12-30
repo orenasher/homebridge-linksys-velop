@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.15.1
+
+**What's new**
+
+- 🏷️ **Keep device names is safer.** The saved names can no longer be lost when the plugin and the settings screen use the file at the same moment, and a damaged file is kept aside instead of being overwritten.
+- 🧹 **A name you clear stays cleared.** A name that was removed in the settings screen could be written back in rare cases.
+
+**מה חדש**
+
+- 🏷️ **שמירת שמות המכשירים בטוחה יותר.** השמות השמורים כבר לא יכולים ללכת לאיבוד כשהפלאגין ומסך ההגדרות משתמשים בקובץ באותו רגע, וקובץ פגום נשמר בצד במקום להימחק.
+- 🧹 **שם שמחקת נשאר מחוק.** במקרים נדירים, שם שהוסר במסך ההגדרות היה חוזר.
+
 ## 1.15.0
 
 **What's new**
